@@ -85,6 +85,11 @@ pub struct IslandPrefs {
     /// L'ordre des onglets (ids de modules) choisi par l'utilisateur ; vide =
     /// l'ordre d'origine. Un module absent de la liste se met après les autres.
     pub tab_order: Vec<String>,
+    /// La rangée courte (1.2.6) : combien d'onglets restent visibles, les autres
+    /// dans « Tous les onglets » ; 0 = tous visibles. Un fichier d'avant la 1.2.6
+    /// n'a pas ce champ : sa rangée ne change pas.
+    #[serde(default)]
+    pub row_tabs: u32,
     /// Le bord de l'écran où vit l'île : "top", "bottom", "left" ou "right".
     pub edge: String,
     /// Sa place le long de ce bord : "start" (coin haut ou gauche), "center"
@@ -252,6 +257,7 @@ impl Default for IslandPrefs {
             collapse_secs: 1.5,
             notification_secs: 6.0,
             tab_order: Vec::new(),
+            row_tabs: 7,
             edge: "top".into(),
             align: "center".into(),
             offset: 0.5,
@@ -337,6 +343,7 @@ impl Settings {
             self.general.settings_mode = "simple".into();
         }
         let i = &mut self.island;
+        i.row_tabs = i.row_tabs.min(64);
         if !["top", "bottom", "left", "right"].contains(&i.edge.as_str()) {
             i.edge = "top".into();
         }
@@ -566,6 +573,10 @@ mod tests {
         assert!(parse(r#"{ "version": 2, "island": { "collapseSecs": 2 } }"#).unwrap().island.tab_order.is_empty());
         let s = parse(r#"{ "version": 2, "island": { "tabOrder": ["notes", "shelf"] } }"#).unwrap();
         assert_eq!(s.island.tab_order, ["notes", "shelf"]);
+        // La rangée courte : nouvelle installation seulement, jamais imposée à une île déjà rangée.
+        assert_eq!(s.island.row_tabs, 0);
+        assert_eq!(Settings::default().island.row_tabs, 7);
+        assert_eq!(parse(r#"{ "version": 2, "island": { "rowTabs": 9999 } }"#).unwrap().island.row_tabs, 64);
     }
 
     #[test]

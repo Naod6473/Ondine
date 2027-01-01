@@ -42,3 +42,37 @@ export function mergeOrder(visible: string[], all: string[]): string[] {
   for (; v < visible.length; v++) if (!out.includes(visible[v])) out.push(visible[v]);
   return out;
 }
+
+// ── La rangée courte (réglage `island.rowTabs`) ──────────────────────────────
+//
+// La rangée montre les premiers onglets de l'ordre choisi ; les autres sont
+// dans « Tous les onglets » (src/island/all-tabs.ts). 0 = tous dans la rangée.
+
+/** Le nombre d'onglets de la rangée courte, au départ. */
+export const ROW_TABS = 7;
+
+/** Les onglets mis en tête de la rangée courte tant que rien n'a été rangé. */
+const ROW_START: readonly string[] = ["home", "askclaude", "shelf", "clipboard", "notes", "media", "controls"];
+
+/** L'ordre à appliquer : celui de l'utilisateur, sinon celui de départ de la rangée courte. */
+export function savedOrder(island: { tabOrder?: string[]; rowTabs?: number }): string[] {
+  const order = island.tabOrder ?? [];
+  return order.length || !island.rowTabs ? order : [...ROW_START];
+}
+
+/** Les onglets de la rangée : les premiers, plus celui qu'on vient d'ouvrir depuis « Tous les onglets ». */
+export function rowIds(ids: string[], rowTabs: number, extra: string | null = null): string[] {
+  if (!rowTabs || rowTabs >= ids.length) return ids;
+  const row = ids.slice(0, rowTabs);
+  return extra && ids.includes(extra) && !row.includes(extra) ? [...row, extra] : row;
+}
+
+/** Garder un onglet dans la rangée (à la place `at`, sinon au bout) ou l'en retirer : le nouvel ordre et la nouvelle taille. */
+export function pinTab(ids: string[], rowTabs: number, id: string, keep: boolean, at?: number): { ids: string[]; rowTabs: number } {
+  const row = ids.slice(0, rowTabs).filter((x) => x !== id);
+  const rest = ids.slice(rowTabs).filter((x) => x !== id);
+  if (keep) row.splice(at ?? row.length, 0, id);
+  else if (row.length) rest.unshift(id);
+  else row.push(id); // la rangée garde toujours un onglet
+  return { ids: [...row, ...rest], rowTabs: row.length };
+}

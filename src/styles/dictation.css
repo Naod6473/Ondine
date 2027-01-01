@@ -21,7 +21,7 @@
   background: var(--glass);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--glass-shadow);
-  border-radius: 18px;
+  border-radius: var(--r-panel);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
@@ -30,12 +30,12 @@
 }
 .dict-card h3 {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--t-title);
 }
 .dict-card p {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--t-text);
   line-height: 1.45;
 }
 .dict-card-head {
@@ -45,10 +45,8 @@
   gap: 8px;
 }
 .dict-label {
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
+  font-size: var(--t-note);
+  font-weight: 600;
   color: var(--muted);
 }
 
@@ -60,7 +58,7 @@
 .dict-error,
 .dict-note {
   margin: 4px 2px;
-  font-size: 13px;
+  font-size: var(--t-text);
   color: var(--muted);
 }
 .dict-warn {
@@ -71,7 +69,7 @@
 }
 .dict-note {
   text-align: center;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 
 /* L'historique. */
@@ -88,12 +86,12 @@
 }
 .dict-day {
   margin: 6px 0 0;
-  font-size: 12px;
+  font-size: var(--t-small);
   font-weight: 600;
   color: var(--muted);
 }
 .dict-entry {
-  border-radius: 12px;
+  border-radius: var(--r-card);
   padding: 8px 10px;
   background: var(--field);
   border: 1px solid var(--line);
@@ -102,7 +100,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--t-small);
   color: var(--muted);
 }
 .dict-time {
@@ -115,7 +113,7 @@
 }
 .dict-text {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: var(--t-text);
   line-height: 1.45;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -124,7 +122,7 @@
 .dict-icon-btn {
   width: 26px;
   height: 26px;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   border: 1px solid var(--line);
   background: none;
   color: var(--muted);
@@ -150,7 +148,7 @@
   gap: 8px;
 }
 .dict-tile {
-  border-radius: 14px;
+  border-radius: var(--r-card);
   padding: 10px 14px;
   background: var(--glass);
   border: 1px solid var(--glass-edge);
@@ -160,12 +158,12 @@
   min-width: 0;
 }
 .dict-tile strong {
-  font-size: 22px;
+  font-size: var(--t-value);
   font-variant-numeric: tabular-nums;
 }
 .dict-tile span {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .dict-tile.big {
   flex-direction: column;
@@ -173,10 +171,10 @@
   gap: 2px;
 }
 .dict-tile.big strong {
-  font-size: 26px;
+  font-size: var(--t-number);
 }
 .dict-sub {
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .dict-call-card {
   border-color: rgba(255, 138, 107, 0.35);
@@ -210,8 +208,8 @@
   flex: 1;
   height: calc(var(--h, 0) * 100%);
   min-height: 2px;
-  border-radius: 3px 3px 1px 1px;
-  background: #4cd98b;
+  border-radius: var(--r-detail) var(--r-detail) var(--r-detail) var(--r-detail);
+  background: #5ee08a;
   transform-origin: bottom;
   animation: dict-grow 0.5s var(--ease, ease-out);
 }
@@ -223,7 +221,7 @@
 .dict-ticks {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .dict-apps {
@@ -236,7 +234,7 @@
   grid-template-columns: minmax(0, 7em) 1fr 3.2em;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .dict-app-name {
   overflow: hidden;
@@ -245,7 +243,7 @@
 }
 .dict-app-track {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--r-detail);
   background: var(--line);
   overflow: hidden;
 }
@@ -253,8 +251,8 @@
   display: block;
   height: 100%;
   width: var(--w, 0%);
-  background: #4cd98b;
-  border-radius: 4px;
+  background: #5ee08a;
+  border-radius: var(--r-detail);
 }
 .dict-app-pct {
   text-align: right;
@@ -296,7 +294,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  font-size: 13.5px;
+  font-size: var(--t-text);
 }
 .dict-repl-from {
   color: var(--muted);
@@ -307,7 +305,7 @@
 .dict-leaves {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: var(--t-text);
   line-height: 1.5;
   color: var(--muted);
 }

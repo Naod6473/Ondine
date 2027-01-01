@@ -412,9 +412,7 @@ export function targetSay(targetId: string, label: string, many: boolean, favori
   }
 }
 
-/** La phrase quand rien n'est survolé. */
-export const IDLE_SAY = "Lâchez sur une pilule";
-/** …et sur la pilule d'option. */
+/** La phrase sur la pilule d'option. */
 export const OPTION_SAY = "Survolez une demi-seconde pour changer : Conserver, Remplacer, Sur le bureau";
 
 // ── L'en-tête ────────────────────────────────────────────────────────────────

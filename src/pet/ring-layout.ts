@@ -116,7 +116,3 @@ export function hitSpot(spots: Spot[], diameter: number, x: number, y: number, m
   return best;
 }
 
-/** Le délai de sortie de la i-ième bulle (s) : 50 ms d'écart pour les mères, 32 pour les choix. */
-export function bubbleDelay(i: number, step = 0.05, base = 0): number {
-  return base + i * step;
-}

@@ -672,7 +672,7 @@ export const media: IslandModule = {
       const controls = el("div", { class: "media-controls" }, shuffleB, prevB, playB, nextB, repeatB, el("span", { class: "media-grow" }), lyricsB, volBox);
       const main = el("div", { class: "media-main" }, head, progress, controls);
 
-      const card = el("div", { class: "media-card" }, el("span", { class: "media-glow", "aria-hidden": "true" }), main, lyricsPane);
+      const card = el("div", { class: "media-card", "data-island-fit": "" }, el("span", { class: "media-glow", "aria-hidden": "true" }), main, lyricsPane);
 
       /** Le volet des paroles : le message, ou la liste (refaite seulement quand les paroles changent). */
       const drawLyrics = () => {

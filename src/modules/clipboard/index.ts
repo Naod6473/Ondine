@@ -208,7 +208,7 @@ export const clipboard: IslandModule = {
       const search = el("input", {
         class: "clip-search",
         type: "search",
-        placeholder: "Rechercher…",
+        placeholder: "Chercher…",
         value: view.query,
         spellcheck: "false",
       });
@@ -222,7 +222,7 @@ export const clipboard: IslandModule = {
           title: "Colle le contenu actuel du presse-papiers en texte brut (sans gras, couleurs ni liens) dans la fenêtre d'avant",
           onclick: api.handler(() => paste(api, "paste_plain")),
         },
-        "Coller sans mise en forme",
+        "Texte brut",
       );
       const body = el("div", { class: "clip-body" });
       root.append(el("div", { class: "clip-head" }, search, tabs, plain), body);
@@ -332,7 +332,7 @@ export const clipboard: IslandModule = {
                     title: item.pinned ? "Désépingler" : "Épingler (gardé même après redémarrage)",
                     onclick: api.handler(() => attempt(api, "Épingler", () => api.invoke("pin", { id: item.id, pinned: !item.pinned }))),
                   },
-                  item.pinned ? "📍" : "📌",
+                  "📌",
                 ),
                 el("button", { class: "icon-btn", title: "Copier", onclick: api.handler(() => copy(api, { id: item.id })) }, "📋"),
                 el("button", { class: "icon-btn clip-qr", title: "QR code (pour l'ouvrir sur un téléphone)", onclick: api.handler(() => openQr(item)) }, "▦"),
@@ -381,7 +381,7 @@ export const clipboard: IslandModule = {
         const footer = el(
           "div",
           { class: "btn-row clip-foot" },
-          el("span", { class: "muted" }, `${last.total} copie(s)${pinned ? `, ${pinned} épinglée(s)` : ""}`),
+          el("span", { class: "muted" }, `${last.total} copie${last.total > 1 ? "s" : ""}${pinned ? `, ${pinned} épinglée${pinned > 1 ? "s" : ""}` : ""}`),
           el(
             "button",
             {

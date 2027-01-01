@@ -3,7 +3,7 @@
 
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
-import { allowedActions, countText, daysText, givesFile, summary, TEMPLATES, EMPTY_CONDITIONS, type Rule } from "../../src/modules/rules/shared";
+import { allowedActions, countText, daysText, givesFile, summaryParts, TEMPLATES, EMPTY_CONDITIONS, type Rule } from "../../src/modules/rules/shared";
 
 describe("Règles : textes et actions permises", () => {
   test("les jours en clair", () => {
@@ -31,11 +31,11 @@ describe("Règles : textes et actions permises", () => {
       conditions: { ...EMPTY_CONDITIONS, days: [0, 1, 2, 3, 4], from: "09:00", to: "18:00" },
       actions: [{ type: "quiet", minutes: 30 }],
     };
-    assert.equal(summary(r), "Quand Internet est coupé (en semaine, de 09:00 à 18:00) → Calme 30 min");
+    assert.equal(summaryParts(r).join(""), "Quand Internet est coupé (en semaine, de 09:00 à 18:00) → Calme 30 min");
     r.trigger = { type: "schedule", time: "17:00", days: [4], folder: "C:\\Users\\S\\Downloads" };
     r.conditions = { ...EMPTY_CONDITIONS, olderThanDays: 30 };
     r.actions = [{ type: "trash" }];
-    assert.equal(summary(r), "Ven. à 17:00, les fichiers de Downloads (plus vieux que 30 j) → mettre à la corbeille");
+    assert.equal(summaryParts(r).join(""), "Ven. à 17:00, les fichiers de Downloads (plus vieux que 30 j) → mettre à la corbeille");
   });
 
   test("compteur de la semaine", () => {

@@ -1,0 +1,19 @@
+/* L'échelle commune d'Ondine (1.2.6) : toutes les fenêtres l'utilisent.
+   Une taille ou un arrondi en dur dans une feuille de l'interface fait échouer
+   tests/front/design-scale.test.ts (les jeux et l'écran de veille, qui sont
+   des dessins, n'y sont pas soumis). */
+:root {
+  /* Textes : six tailles, deux graisses (400 et 600). */
+  --t-note: 11px; /* précision, compteur */
+  --t-small: 12px; /* bouton, seconde ligne */
+  --t-text: 13px; /* texte courant */
+  --t-title: 15px; /* titre */
+  --t-value: 20px; /* valeur, grande icône */
+  --t-number: 28px; /* grand chiffre */
+  /* Arrondis. */
+  --r-btn: 8px; /* bouton, champ */
+  --r-card: 12px; /* carte, ligne */
+  --r-panel: 20px; /* grand panneau */
+  --r-full: 999px; /* pastille, barre */
+  --r-detail: 3px; /* case de calendrier, touche, petit trait */
+}

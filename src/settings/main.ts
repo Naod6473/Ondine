@@ -25,7 +25,7 @@ import { Bus } from "../core/bus";
 import { errorText } from "../core/log";
 import type { ModuleManifest, SettingField } from "../core/module-types";
 import { settingsStore } from "../core/settings-store";
-import { applyTabOrder, mergeOrder } from "../core/tab-order";
+import { applyTabOrder, mergeOrder, ROW_TABS, savedOrder } from "../core/tab-order";
 import { cleanFirstName } from "../core/setup-plan";
 import type { Settings } from "../core/types";
 import { el } from "../island/dom";
@@ -323,9 +323,10 @@ const ISLAND_PAGES: Page[] = [
     icon: "🗂️",
     label: "Onglets",
     sub: "Les modules actifs et l'ordre de leurs onglets dans l'île.",
-    keywords: ["Ordre des onglets", "Activer un module", "Désactiver un module", "Ordre d'origine", "Astuces à la première ouverture d'un onglet", "Revoir les astuces", "Propositions d'Ondine", "Revoir les propositions"],
+    keywords: ["Onglets visibles", "Tous les onglets", "Ordre des onglets", "Activer un module", "Désactiver un module", "Ordre d'origine", "Astuces à la première ouverture d'un onglet", "Revoir les astuces", "Propositions d'Ondine", "Revoir les propositions"],
     render: tabs,
     subs: () => [
+      { id: "row", label: "Rangée d'onglets" },
       { id: "order", label: "Ordre des onglets" },
       ...(ALL_MODULES.some((m) => !m.views?.expanded) ? [{ id: "notab", label: "Modules sans onglet" }] : []),
       { id: "tips", label: "Astuces" },
@@ -463,7 +464,7 @@ function modulePageEntry(man: ModuleManifest, pageGroup: NavGroup): Page {
 function modulePages(): Page[] {
   const listed = ALL_MODULES.filter((m) => !MODULES_ELSEWHERE.includes(m.manifest.id));
   const rank = (id: string) => MODULE_CATEGORIES.findIndex((c) => c.id === categoryOf(id));
-  const ordered = applyTabOrder(listed, (m) => m.manifest.id, settingsStore.current.island.tabOrder ?? []);
+  const ordered = applyTabOrder(listed, (m) => m.manifest.id, savedOrder(settingsStore.current.island));
   // Tri stable : l'ordre des onglets tient dans chaque catégorie.
   ordered.sort((a, b) => rank(a.manifest.id) - rank(b.manifest.id));
   return ordered.map((m) => modulePageEntry(m.manifest, "Modules"));
@@ -2001,7 +2002,7 @@ function look(main: HTMLElement) {
       wideRow(
         "Style des icônes",
         vignettes(s.island.iconPack ?? "color", [["color", "Couleur"], ["line", "Épurées"]].map(([v, l]) => ({ value: v, label: l, art: iconPackArt(v) })), (v) => save((d) => (d.island.iconPack = v as "color" | "line")), "Style des icônes"),
-        "Couleur : les icônes dessinées pour Ondine. Épurées : au trait, sobres, qui prennent la couleur du texte (Phosphor, licence MIT).",
+        "Couleur : les icônes dessinées pour Ondine, sur les onglets et les pages. Épurées : au trait, sobres, qui prennent la couleur du texte (Phosphor, licence MIT). Dans le contenu de l'île, les icônes sont toujours au trait.",
       ),
     ]),
     group("Animations", [
@@ -2076,13 +2077,16 @@ function look(main: HTMLElement) {
 function tabs(main: HTMLElement) {
   const withTab = ALL_MODULES.filter((m) => m.views?.expanded).map((m) => m.manifest);
   const without = ALL_MODULES.filter((m) => !m.views?.expanded).map((m) => m.manifest);
-  const ordered = applyTabOrder(withTab, (m) => m.id, settingsStore.current.island.tabOrder ?? []);
+  const ordered = applyTabOrder(withTab, (m) => m.id, savedOrder(settingsStore.current.island));
   const list = el("div", { class: "group-body order-list" });
   const saveOrder = (ids: string[], redraw: boolean) => {
-    const all = applyTabOrder(ALL_MODULES.map((m) => m.manifest.id), (id) => id, settingsStore.current.island.tabOrder ?? []);
+    const all = applyTabOrder(ALL_MODULES.map((m) => m.manifest.id), (id) => id, savedOrder(settingsStore.current.island));
     save((d) => (d.island.tabOrder = mergeOrder(ids, all)), redraw);
   };
-  const idsShown = () => [...list.children].map((li) => (li as HTMLElement).dataset.id!);
+  const idsShown = () => [...list.children].map((li) => (li as HTMLElement).dataset.id ?? "").filter(Boolean);
+  // Rangée courte : où elle s'arrête (les modules éteints ne comptent pas).
+  const rowTabs = settingsStore.current.island.rowTabs ?? 0;
+  let counted = 0;
   let dragged: HTMLElement | null = null;
 
   ordered.forEach((man, i) => {
@@ -2133,9 +2137,20 @@ function tabs(main: HTMLElement) {
       if (ids.join(",") !== ordered.map((m) => m.id).join(",")) saveOrder(ids, true);
     });
     list.append(item);
+    if (rowTabs && settingsStore.moduleEnabled(man.id) && ++counted === rowTabs && i < ordered.length - 1) list.append(el("div", { class: "order-cut" }, "Les suivants sont dans « Tous les onglets »."));
   });
 
   main.append(
+    inSub(
+      "row",
+      essential(group("Rangée d'onglets", [
+        row(
+          "Onglets visibles",
+          segmented(rowTabs ? "short" : "all", [["short", "Les premiers"], ["all", "Tous"]], (v) => save((d) => (d.island.rowTabs = v === "short" ? ROW_TABS : 0), true)),
+          "Les premiers : la rangée montre vos 7 premiers onglets, les autres s'ouvrent avec le bouton « Tous les onglets ». Dans cette grille, l'épingle garde un onglet dans la rangée ou l'en retire.",
+        ),
+      ])),
+    ),
     el(
       "section",
       { class: "group", "data-essential": "", "data-sub": "order" },

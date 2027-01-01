@@ -252,6 +252,15 @@ qu'une fois les ressorts posés (au plus tard après 1,5 s).
   révélés, chiffres qui roulent, listes qui glissent (FLIP), boutons gélatine,
   notification qui sort de la pilule, reflet sous la souris, anneaux et barres
   qui se dessinent. Les mêmes servent dans la fenêtre des Réglages.
+- **Échelle commune** (`src/styles/design-tokens.css`) : tailles de texte,
+  arrondis. Une valeur en dur dans une feuille de l'interface fait échouer
+  `tests/front/design-scale.test.ts`. Les couleurs d'état restent écrites en
+  hexadécimal (#5ee08a, #ffb454, #ff6b5e, #ffb4a8) : le thème clair
+  (`light-rules.ts`) ne sait pas lire une variable. Icônes : `icon()` pour un
+  onglet (en couleur), `lineIcon()` et `glyph()` dans le contenu (au trait).
+- **Rangée courte** (`island.rowTabs`, 0 = tous ; `src/core/tab-order.ts`,
+  `src/island/all-tabs.ts`) : la rangée montre les premiers onglets de
+  `tabOrder`, et un onglet de passage ouvert depuis « Tous les onglets ».
 - **L'île qui s'adapte au contenu** (`src/island/fit.ts`) : un contenu à
   montrer en entier (un QR code) porte l'attribut `data-island-fit` ; l'île
   ouverte grandit alors juste assez (jusqu'à 480 px, variable CSS `--fit-h`),
@@ -667,6 +676,13 @@ et leur renvoie l'apparence quand elle change (`eval` de
 du fil principal), et montrée seulement après que sa page a demandé son
 apparence (`mirror_look`) : jamais un rectangle blanc. Capacité : `mirror-*`
 dans `capabilities/default.json`.
+
+### La rangée d'onglets (`src/island/tab-scroll.ts`)
+
+`.tab-bar` contient `.tabs` (les onglets, qui défilent) et `.tab-tools` (💧, ⚙,
+▴ : hors du défilement, donc toujours visibles). `TabScroll` transforme la
+molette en défilement de côté, pose le fondu des bords (`more-left`,
+`more-right`) et ramène l'onglet ouvert en vue (`revealScroll`, testé par Node).
 
 ## Le système de modules
 

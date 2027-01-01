@@ -12,7 +12,6 @@
 // Le bouton « Voir l'éclosion » des Réglages publie « app.hatch »
 // ({ kind: "first" | "update" }) : on la rejoue sans rien noter.
 
-import changelog from "../../CHANGELOG.md?raw";
 import { GUM_FAMILY } from "../mascot/gum-family";
 import type { Island } from "../island/island";
 import { hatchKind, type Ring } from "../island/hatch-plan";
@@ -20,6 +19,7 @@ import type { HatchTexts } from "../island/hatch";
 import { reducedMotion } from "../island/tab-pill";
 import { Bridge, IS_TAURI } from "./bridge";
 import type { Bus } from "./bus";
+import { loadChangelog } from "./changelog-file";
 import { changelogSection, whatsNewAction } from "./changelog";
 import { t } from "./i18n";
 import { logger } from "./log";
@@ -71,8 +71,8 @@ async function firstRun(registry: ModuleRegistry): Promise<{ texts: HatchTexts; 
   };
 }
 
-function update(version: string): { texts: HatchTexts; rings: Ring[] } {
-  const news = Math.max(1, changelogSection(changelog, version)?.items.length ?? 1);
+async function update(version: string): Promise<{ texts: HatchTexts; rings: Ring[] }> {
+  const news = Math.max(1, changelogSection(await loadChangelog(), version)?.items.length ?? 1);
   return {
     texts: {
       hello: t(`Ondine ${version} est là !`),
@@ -89,7 +89,7 @@ function update(version: string): { texts: HatchTexts; rings: Ring[] } {
 }
 
 async function play(island: Island, registry: ModuleRegistry, kind: "first" | "update", version: string) {
-  const what = kind === "first" ? await firstRun(registry) : update(version);
+  const what = kind === "first" ? await firstRun(registry) : await update(version);
   log.info(`éclosion (${kind === "first" ? "premier lancement" : `version ${version}`})`);
   await island.hatch(what.texts, what.rings);
 }

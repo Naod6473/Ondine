@@ -217,7 +217,10 @@ export const remote: IslandModule = {
                 },
                 "⏰",
               )
-            : null;
+            : // La même place, vide : les points et les étiquettes restent alignés.
+              favorites.some((o) => o.mac)
+              ? el("span", { class: "icon-btn remote-gap", "aria-hidden": "true" }, "⏰")
+              : null;
           return el(
             "li",
             { class: "remote-item" },

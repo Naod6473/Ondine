@@ -94,7 +94,7 @@ pub fn create(app: &AppHandle, url: WebviewUrl) {
     let (w, h) = BOTTOM;
     let builder = WebviewWindowBuilder::new(app, WINDOW_LABEL, url)
         .additional_browser_args(crate::BROWSER_ARGS)
-        .title("Ondine")
+        .title("Ondine · dictée")
         .inner_size(w, h)
         .decorations(false)
         .transparent(true)

@@ -204,7 +204,8 @@ nav .links{align-items:center}
   <section id="nouveautes">
     <div class="versions glass" role="tablist" aria-label="Versions d'Ondine" data-i18n-aria="rel-label">
       <span class="pill" aria-hidden="true"></span>
-      <a role="tab" id="tab-v1-2-5" href="#v1-2-5" aria-controls="v1-2-5" aria-selected="true">1.2.5<small data-i18n="rel-125-tab">28 oct.</small></a>
+      <a role="tab" id="tab-v1-2-6" href="#v1-2-6" aria-controls="v1-2-6" aria-selected="true">1.2.6<small data-i18n="rel-126-tab">1er janv.</small></a>
+      <a role="tab" id="tab-v1-2-5" href="#v1-2-5" aria-controls="v1-2-5" aria-selected="false" tabindex="-1">1.2.5<small data-i18n="rel-125-tab">28 oct.</small></a>
       <a role="tab" id="tab-v1-2-4" href="#v1-2-4" aria-controls="v1-2-4" aria-selected="false" tabindex="-1">1.2.4<small data-i18n="rel-124-tab">17 oct.</small></a>
       <a role="tab" id="tab-v1-2-3" href="#v1-2-3" aria-controls="v1-2-3" aria-selected="false" tabindex="-1">1.2.3<small data-i18n="rel-123-tab">11 oct.</small></a>
       <a role="tab" id="tab-v1-2-2" href="#v1-2-2" aria-controls="v1-2-2" aria-selected="false" tabindex="-1">1.2.2<small data-i18n="rel-122-tab">10 oct.</small></a>
@@ -215,6 +216,21 @@ nav .links{align-items:center}
       <a role="tab" id="tab-v1-0-0" href="#v1-0-0" aria-controls="v1-0-0" aria-selected="false" tabindex="-1">1.0.0<small data-i18n="rel-100-tab">7 oct.</small></a>
     </div>
     <h2 data-i18n="new-title">Quoi de neuf dans Ondine.</h2>
+    <div class="release" id="v1-2-6" role="tabpanel" aria-labelledby="tab-v1-2-6">
+      <p class="when" data-i18n="rel-126-date">Version 1.2.6 · sortie le 1er janvier 2027</p>
+      <p class="lead" data-i18n="rel-126-lead">La 1.2.6 met de l'ordre : un design plus uni, une rangée d'onglets courte et des animations qui laissent lire. Aucune fonction n'a été retirée.</p>
+      <div class="news">
+        <article class="glass" data-i18n="rel-126-1"><b>Design</b><h3>Un design plus uni</h3><p>Six tailles de texte, quatre arrondis et les mêmes couleurs partout. Des icônes au trait dans le contenu, des cartes sans contour : l'île se lit d'un coup d'œil.</p></article>
+        <article class="glass" data-i18n="rel-126-2"><b>Onglets</b><h3>Une rangée courte</h3><p>Tes 7 premiers onglets restent visibles, les autres attendent dans « Tous les onglets ». D'office sur une nouvelle installation, au choix dans les réglages sinon.</p></article>
+        <article class="glass" data-i18n="rel-126-3"><b>Onglets</b><h3>Glisse, c'est rangé</h3><p>Glisse une case de la grille dans la rangée pour l'y garder, ou clique sur son épingle.</p></article>
+        <article class="glass" data-i18n="rel-126-4"><b>Onglets</b><h3>Tout tient dans l'île</h3><p>Avec beaucoup d'onglets, la rangée défile à la molette. Les boutons Réglages et Réduire restent toujours visibles.</p></article>
+        <article class="glass" data-i18n="rel-126-5"><b>Affichage</b><h3>Plus rien de coupé</h3><p>Musique et Système agrandissent l'île pour tout montrer, même avec une notification au-dessus.</p></article>
+        <article class="glass" data-i18n="rel-126-6"><b>Fichiers</b><h3>Des lignes plus calmes</h3><p>Dans l'Étagère et le Presse-papiers, les boutons d'une ligne restent discrets tant que tu ne la survoles pas.</p></article>
+        <article class="glass" data-i18n="rel-126-7"><b>Animations</b><h3>Le texte d'abord</h3><p>Feux d'artifice, neige et vagues passent derrière le texte. Île ouverte, seule reste l'eau utile : minuteur, fichier, batterie, voix.</p></article>
+        <article class="glass" data-i18n="rel-126-8"><b>Fluidité</b><h3>Plus léger à 120 Hz et plus</h3><p>En mode Équilibré, Ondine n'est plus dessinée deux à quatre fois trop souvent sur les écrans rapides.</p></article>
+        <article class="glass" data-i18n="rel-126-9"><b>Anglais</b><h3>Un anglais complet</h3><p>Batterie, mémoire, Agenda et résumé des règles ne restent plus en français.</p></article>
+      </div>
+    </div>
     <div class="release" id="v1-2-5" role="tabpanel" aria-labelledby="tab-v1-2-5">
       <p class="when" data-i18n="rel-125-date">Version 1.2.5 · sortie le 28 octobre 2026</p>
       <p class="lead" data-i18n="rel-125-lead">La 1.2.5 range les Contrôles en blocs, habille l'île d'une encoche noire et lui donne un vrai menu de fichiers. L'Eau et les Paroles sont coupées par défaut : tu les allumes dans les réglages.</p>
@@ -425,6 +441,17 @@ const EN={
   "download":"Download for Windows","see-code":"See the code",
   "meta":"Windows 10 and 11 · free · open source (MIT)",
   "smartscreen":"On first launch, Windows may show “Windows protected your PC”: the installer is not signed with a paid certificate. Click <b>More info</b>, then <b>Run anyway</b>. It is built by GitHub from the public code.",
+  "rel-126-tab":"Jan 1","rel-126-date":"Version 1.2.6 · released January 1, 2027",
+  "rel-126-lead":"1.2.6 tidies things up: a more consistent design, a short tab row and animations that let you read. No feature was removed.",
+  "rel-126-1":"<b>Design</b><h3>A more consistent design</h3><p>Six text sizes, four corner radii and the same colors everywhere. Line icons in the content, borderless cards: the island reads at a glance.</p>",
+  "rel-126-2":"<b>Tabs</b><h3>A short row</h3><p>Your first 7 tabs stay visible, the others wait in “All tabs”. On by default for new installs, optional in the settings otherwise.</p>",
+  "rel-126-3":"<b>Tabs</b><h3>Drag to keep</h3><p>Drag a tile from the grid into the row to keep it there, or click its pin.</p>",
+  "rel-126-4":"<b>Tabs</b><h3>Everything fits</h3><p>With many tabs, the row scrolls with the mouse wheel. The Settings and Collapse buttons always stay visible.</p>",
+  "rel-126-5":"<b>Display</b><h3>Nothing cut off</h3><p>Music and System grow the island to show everything, even with a notification on top.</p>",
+  "rel-126-6":"<b>Files</b><h3>Quieter rows</h3><p>In the Shelf and the Clipboard, a row's buttons stay quiet until you hover it.</p>",
+  "rel-126-7":"<b>Animations</b><h3>Text comes first</h3><p>Fireworks, snow and waves go behind the text. With the island open, only the useful water stays: timer, file, battery, voice.</p>",
+  "rel-126-8":"<b>Smoothness</b><h3>Lighter at 120 Hz and up</h3><p>In Balanced mode, Ondine is no longer drawn two to four times too often on fast screens.</p>",
+  "rel-126-9":"<b>English</b><h3>Proper English</h3><p>Battery, memory, Calendar and rule summaries no longer stay in French.</p>",
   "rel-125-tab":"Oct 28","rel-125-date":"Version 1.2.5 · released October 28, 2026",
   "rel-125-lead":"1.2.5 sorts the Controls into blocks, dresses the island in a black notch and gives it a real file menu. Water and Lyrics are off by default: you turn them on in the settings.",
   "rel-125-1":"<b>Controls</b><h3>Controls in blocks</h3><p>Toggles, sound and screens at the top, then four blocks (Screens, Devices, Tools, Power) that open as a page right where you click. Nothing was removed.</p>",

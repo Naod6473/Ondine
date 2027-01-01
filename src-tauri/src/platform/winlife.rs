@@ -229,7 +229,7 @@ mod imp {
             n += 1.0;
         }
         unsafe { ReleaseDC(None, dc) };
-        (n > 0.0).then(|| sum / n)
+        (n > 0.0).then_some(sum / n)
     }
 
     /// Une fenêtre qu'on a le droit de bouger : existe, visible, pas à Ondine.

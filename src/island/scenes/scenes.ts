@@ -455,7 +455,7 @@ export class Scenes {
         const t = e.target as HTMLElement;
         const trigger = t.closest<HTMLElement>("[data-scene]");
         if (trigger && shell.contains(trigger)) this.onTrigger(trigger);
-        const tab = t.closest<HTMLElement>(".tabs .tab");
+        const tab = t.closest<HTMLElement>(".tabs .tab:not(.tab-more)");
         if (tab && !tab.classList.contains("active")) this.tabHop(tab);
       },
       true,
@@ -898,7 +898,7 @@ export class Scenes {
     this.play(
       "tab-hop",
       async (a) => {
-        const tabs = [...(target.parentElement?.querySelectorAll<HTMLElement>(":scope > .tab") ?? [])];
+        const tabs = [...(target.parentElement?.querySelectorAll<HTMLElement>(":scope > .tab:not(.tab-more)") ?? [])];
         const from = tabs.findIndex((t) => t.classList.contains("active"));
         const to = tabs.indexOf(target);
         if (to < 0) return;
@@ -910,6 +910,9 @@ export class Scenes {
         for (let i = start; a.ok; i += step) {
           const ic = tabs[i].querySelector<HTMLElement>(".tab-icon") ?? tabs[i];
           const r = ic.getBoundingClientRect();
+          // Un onglet sorti de la rangée (elle défile) : elle ne saute pas hors de l'île.
+          const row = target.parentElement?.getBoundingClientRect();
+          if (i !== to && row && (r.left < row.left || r.right > row.right)) continue;
           const size = this.walker.slotSize() * scale;
           // Sur l'icône (pas sur le nom de l'onglet), un peu au-dessus de son centre.
           if (!(await a.hop({ x: r.left + r.width / 2, y: Math.max(this.bounds().top + size, r.top + r.height * 0.7) }, scale, speed))) return;
@@ -1231,7 +1234,7 @@ export class Scenes {
         case "team-receive":
           return this.team(id, first(".team-peer-name")?.textContent ?? "", true);
         case "tab-hop": {
-          const tabs = [...this.h.content.querySelectorAll<HTMLElement>(".tabs .tab")];
+          const tabs = [...this.h.content.querySelectorAll<HTMLElement>(".tabs .tab:not(.tab-more)")];
           const target = tabs[tabs.length - 1];
           // Le clic passe par l'écoute des onglets (wireDom) : la scène part de là.
           if (target && !target.classList.contains("active")) target.click();

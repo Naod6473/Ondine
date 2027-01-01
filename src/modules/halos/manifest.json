@@ -274,7 +274,7 @@
         "type": "boolean",
         "label": "Animations à l'intérieur de l'île",
         "default": true,
-        "help": "Un liquide remplit l'île derrière son contenu (minuteurs, fichiers, batterie…), avec des bulles et des vagues ; il penche quand vous déplacez l'île. Le texte reste lisible. Figé si Windows réduit les animations, ou avec le réglage Calme de la mascotte."
+        "help": "Un liquide remplit l'île derrière son contenu (minuteurs, fichiers, batterie…), avec des bulles et des vagues ; il penche quand vous déplacez l'île. Île ouverte, seul reste celui qui dit quelque chose (minuteur, fichier, batterie, voix). Le texte reste lisible. Figé si Windows réduit les animations, ou avec le réglage Calme de la mascotte."
       },
       {
         "key": "liquidMatter",

@@ -47,7 +47,7 @@
   min-width: 48px;
   height: 18px;
   padding: 0 8px 0 6px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: color-mix(in srgb, var(--island-bg) 70%, var(--island-fg) 12%);
   box-shadow: inset 0 0 0 1px var(--line);
   color: var(--island-fg);
@@ -76,7 +76,7 @@
   position: relative;
   flex: 1;
   height: 4px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: color-mix(in srgb, var(--island-fg) 18%, transparent);
   overflow: hidden;
 }

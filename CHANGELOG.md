@@ -1,5 +1,50 @@
 # Changements · Changelog
 
+## 1.2.6 · 01/01/2027
+
+- **Un design plus uni** : six tailles de texte, quatre arrondis et les mêmes
+  couleurs d'état partout, des icônes au trait dans le contenu, des cartes
+  sans contour, plus de titres en capitales · **A more consistent design**:
+  six text sizes, four corner radii and the same status colors everywhere,
+  line icons in the content, borderless cards, no more all-caps titles
+- **Rangée d'onglets courte** : vos 7 premiers onglets, et un bouton « Tous
+  les onglets » pour les autres. Une case glissée dans la rangée, ou son
+  épingle, l'y garde. D'office sur une nouvelle installation ; une île déjà
+  installée ne change pas (Réglages → L'île → Onglets → Onglets visibles) ·
+  **Short tab row**: your first 7 tabs, and an "All tabs" button for the rest.
+  Drag a tile into the row, or use its pin, to keep it there. On by default
+  for new installs; an existing island does not change (Settings → Island →
+  Tabs → Visible tabs)
+- **La rangée d'onglets défile** quand ils sont nombreux
+  (molette, ou en glissant un onglet vers le bord), l'onglet ouvert revient
+  toujours en vue, et ⚙ et ▴ restent visibles : avec tous les onglets, ils
+  sortaient de l'île · **The tab row scrolls** when there are
+  many tabs (mouse wheel, or by dragging a tab towards the edge), the open tab
+  always comes back into view, and ⚙ and ▴ stay visible: with every tab on,
+  they ended up outside the island
+- Musique et Système : l'île grandit pour tout montrer, même avec une
+  notification au-dessus (les boutons de lecture étaient coupés) · Music and
+  System: the island grows to show everything, even with a notification on top
+  (the playback buttons were cut off)
+- Étagère et Presse-papiers : les boutons de chaque ligne restent discrets
+  tant qu'on ne la survole pas ; la recherche du Presse-papiers retrouve sa
+  place ; « 3 éléments », « 5 copies » au lieu de « (s) » · Shelf and
+  Clipboard: each row's buttons stay quiet until you hover it; the Clipboard
+  search has its room back; "3 items", "5 copies" instead of "(s)"
+- Écrans à 120, 144 ou 240 Hz : en mode Équilibré, Ondine n'est plus dessinée
+  deux à quatre fois plus souvent qu'il ne faut (Haute performance garde
+  chaque image) · 120, 144 or 240 Hz screens: in Balanced mode, Ondine is no
+  longer drawn two to four times more often than needed (High performance
+  keeps every frame)
+- En anglais : la batterie, la mémoire, l'Agenda et le résumé des règles ne
+  restent plus en français ; « Redémarrage en attente » passe à la ligne au
+  lieu d'être coupé · In English: battery, memory, Calendar and rule summaries
+  no longer stay in French; "Restart pending" wraps instead of being cut off
+- Les effets passent derrière le texte (feux d'artifice, neige…), et l'île
+  ouverte ne garde que l'eau utile : minuteur, fichier, batterie, voix ·
+  Effects go behind the text (fireworks, snow…), and the open island only
+  keeps meaningful water: timer, file, battery, voice
+
 ## 1.2.5 · 28/10/2026
 
 - Contrôles, onglet réorganisé en **blocs qui se déplient** : sur l'accueil,

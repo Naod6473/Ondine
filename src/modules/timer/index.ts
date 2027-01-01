@@ -489,12 +489,12 @@ export const timerModule: IslandModule = {
               start(timer);
             }),
           ),
-          button("+1 min", "Ajouter une minute", () => {
-            if (running(timer)) timer.endsAt! += 60_000;
-            else timer.left += 60_000;
-            timer.total += 60_000;
-          }),
         );
+        const plusOne = button("+1 min", "Ajouter une minute", () => {
+          if (running(timer)) timer.endsAt! += 60_000;
+          else timer.left += 60_000;
+          timer.total += 60_000;
+        });
         body.append(
           el(
             "div",
@@ -504,7 +504,7 @@ export const timerModule: IslandModule = {
               "div",
               { class: "timer-side" },
               presets,
-              el("div", { class: "btn-row" }, toggle, button("↺ Réinitialiser", "Revenir au début", () => reset(timer))),
+              el("div", { class: "btn-row" }, toggle, plusOne, button("↺ Réinitialiser", "Revenir au début", () => reset(timer))),
             ),
           ),
         );
@@ -567,7 +567,7 @@ export const timerModule: IslandModule = {
           setText(toggle, running(c) ? "⏸ Pause" : "▶ Démarrer");
           const every = api.settings().longEvery as number;
           const inCycle = pomodoro.done % every;
-          const want = `${"🍅".repeat(inCycle)}${"○".repeat(every - inCycle)} · ${pomodoro.done} séance(s)`;
+          const want = `${"🍅".repeat(inCycle)}${"○".repeat(every - inCycle)} · ${pomodoro.done} séance${pomodoro.done > 1 ? "s" : ""}`;
           setText(tomatoes, want);
           const hint = focusOn ? "🔕 Concentration : les notifications de l'île attendent la fin de la séance." : "";
           setText(focusHint, hint);

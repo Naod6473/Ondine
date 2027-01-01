@@ -25,7 +25,7 @@
   position: relative;
   width: 240px;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: var(--r-card);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.06);
   box-shadow:
@@ -49,7 +49,7 @@
   padding: 10px 14px;
   text-align: center;
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--t-small);
   line-height: 1.35;
 }
 .selfview-note[hidden] {
@@ -71,10 +71,10 @@
   box-shadow: 0 0 7px var(--d);
 }
 .selfview-dot.cam {
-  --d: #30d158;
+  --d: #5ee08a;
 }
 .selfview-dot.mic {
-  --d: #ff9f0a;
+  --d: #ffb454;
 }
 .selfview-dot[hidden] {
   display: none;
@@ -85,12 +85,12 @@
   right: 8px;
   bottom: 8px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: rgba(0, 0, 0, 0.55);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: #ffd27a;
-  font-size: 11px;
+  color: #ffb454;
+  font-size: var(--t-note);
   text-align: center;
 }
 .selfview-dark[hidden] {
@@ -107,11 +107,11 @@
 .selfview-label {
   display: grid;
   gap: 5px;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .selfview-meter {
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   overflow: hidden;
   background: rgba(255, 255, 255, 0.08);
   box-shadow: inset 0 0 0 1px var(--line);
@@ -120,7 +120,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #30d158, #a6e35b 65%, #ffcc4d);
+  background: linear-gradient(90deg, #5ee08a, #a6e35b 65%, #ffb454);
   transform: scaleX(0);
   transform-origin: 0 50%;
 }
@@ -133,10 +133,10 @@
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
-  border-radius: 10px;
+  border-radius: var(--r-btn);
   background: rgba(255, 69, 58, 0.14);
   color: #ff8a80;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .selfview-muted[hidden] {
   display: none;
@@ -162,13 +162,13 @@
   width: 100%;
   min-width: 0;
   padding: 4px 8px 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   color: var(--island-fg);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-small);
   cursor: pointer;
   transition:
     border-color 180ms ease,
@@ -208,7 +208,7 @@
   max-width: 320px;
   overflow-y: auto;
   padding: 5px;
-  border-radius: 13px;
+  border-radius: var(--r-card);
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: color-mix(in srgb, var(--island-bg) 72%, transparent);
   -webkit-backdrop-filter: blur(20px) saturate(1.7);
@@ -217,7 +217,7 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     0 14px 30px -12px rgba(0, 0, 0, 0.55);
   color: var(--island-fg);
-  font-size: 12px;
+  font-size: var(--t-small);
   transform-origin: bottom right;
   /* Comme le menu en verre des Réglages : une transition interruptible de
      0,2 s, qui part d'un poil plus petit depuis le coin du bouton. */
@@ -251,7 +251,7 @@ body[data-perf="eco"] .gsel-menu.selfview-menu {
   align-items: center;
   gap: 8px;
   padding: 6px 10px 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   cursor: pointer;
   outline: none;
 }
@@ -274,7 +274,7 @@ body[data-perf="eco"] .gsel-menu.selfview-menu {
   left: 5px;
   right: 5px;
   z-index: 0;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   pointer-events: none;
   opacity: 0;
   background: rgba(255, 255, 255, 0.1);

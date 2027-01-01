@@ -19,7 +19,7 @@ import "../../styles/winnotifs.css";
 import { errorText } from "../../core/log";
 import type { IslandModule, ModuleApi, ModuleManifest } from "../../core/module-types";
 import { el } from "../../island/dom";
-import { hasAppIcon, icon, setAppIcon } from "../../island/icon";
+import { hasAppIcon, lineIcon, setAppIcon } from "../../island/icon";
 import { ago, iconName, islandTitle, needsWindowsSettings, parseNotif, parseStatus, remember, statusText, type WinNotif, type WinNotifStatus } from "./logic";
 
 /** L'historique (le plus récent d'abord) et l'état de l'accès : en mémoire seulement. */
@@ -141,7 +141,7 @@ export const winnotifs: IslandModule = {
         el(
           n.key ? "button" : "div",
           { class: "wn-item", title: n.key ? "Ouvrir l'appli" : undefined, onclick: n.key ? api.handler(() => openApp(api, n)) : undefined },
-          el("span", { class: "wn-icon" }, icon(hasAppIcon(iconName(n)) ? iconName(n) : "🔔")),
+          el("span", { class: "wn-icon" }, lineIcon(hasAppIcon(iconName(n)) ? iconName(n) : "🔔")),
           el(
             "span",
             { class: "wn-text" },

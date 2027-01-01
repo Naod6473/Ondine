@@ -15,7 +15,7 @@ import { Bridge, IS_TAURI, onTauriEvent, type PerfState } from "./bridge";
 import { settingsStore } from "./settings-store";
 import type { PerfMode } from "./types";
 import { setLabel } from "../island/icon";
-import { FrameBudget } from "./frame-budget";
+import { CALM_FPS, FrameBudget } from "./frame-budget";
 
 /**
  * Les rythmes en millisecondes : [haute, équilibrée, éco]. La colonne
@@ -171,7 +171,9 @@ export function pacedInterval(fn: () => void, c: Cadence, onlyWhenVisible = fals
  * (la mascotte, l'anneau du minuteur) :
  *   - elle s'arrête quand `target` n'a plus de taille (île cachée : la place
  *     de la mascotte fait 0 × 0) et repart quand il en retrouve une ;
- *   - en éco, au plus ECO_FPS images par seconde.
+ *   - en éco, au plus ECO_FPS images par seconde ; en équilibré, un écran à
+ *     120, 144 ou 240 Hz ne fait pas dessiner 2 à 4 fois plus (CALM_FPS) ;
+ *     en haute performance, chaque image de l'écran.
  * Renvoie la fonction qui arrête.
  */
 export function frameLoop(target: Element, draw: (now: number) => void): () => void {
@@ -185,7 +187,7 @@ export function frameLoop(target: Element, draw: (now: number) => void): () => v
     // performance.now() plutôt que l'heure de l'image : les dessins comparent
     // avec des instants pris par performance.now() (début d'animation).
     const now = performance.now();
-    if (mode !== "eco" || budget.due(now, ECO_FPS)) draw(now);
+    if (mode === "high" || budget.due(now, mode === "eco" ? ECO_FPS : CALM_FPS)) draw(now);
     schedule();
   };
   const schedule = () => {

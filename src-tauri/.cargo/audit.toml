@@ -32,6 +32,10 @@
 # corrige tout, mais change le moteur de dictée : à faire dans sa propre MAJ,
 # puis retirer ces quatre lignes ET les trois de zip ci-dessus.
 
+# Au 2027-01-01 : trois avis de plus sur ce même zip 2.4.2 de construction
+# (RUSTSEC-2026-0429, -0545, -0548). Ondine elle-même est en zip 9.10, corrigé.
+# À retirer avec les sept autres, au passage à sherpa-onnx 2.
+
 [advisories]
 ignore = [
   "RUSTSEC-2026-0367",
@@ -41,4 +45,7 @@ ignore = [
   "RUSTSEC-2026-0398",
   "RUSTSEC-2026-0403",
   "RUSTSEC-2026-0410",
+  "RUSTSEC-2026-0429",
+  "RUSTSEC-2026-0545",
+  "RUSTSEC-2026-0548",
 ]

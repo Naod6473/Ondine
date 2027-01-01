@@ -192,11 +192,6 @@ export function liquidEnabled(): boolean {
   return m?.enabled !== false && m?.values?.liquid !== false;
 }
 
-/** Le liquide est permis ET le moment `key` (une case du module, ex. "liquidTimer") n'est pas coupé. */
-export function liquidAllowed(key: string): boolean {
-  return liquidEnabled() && settingsStore.current.modules?.halos?.values?.[key] !== false;
-}
-
 /** Remplit l'île de liquide. Renvoie l'id (pour updateLiquid, hideLiquid). */
 export function showLiquid(o: LiquidOptions = {}): string {
   const id = o.id && /^[\w.:-]{1,64}$/.test(o.id) ? o.id : `liquid-${++counter}`;
@@ -212,11 +207,6 @@ export function updateLiquid(id: string, o: Partial<Omit<LiquidOptions, "id">>):
 /** Le liquide s'en va (en douceur). */
 export function hideLiquid(id: string): void {
   layer?.hide(id);
-}
-
-/** Une demande est-elle montrée avec cet id ? */
-export function liquidShown(id: string): boolean {
-  return layer?.has(id) ?? false;
 }
 
 /** Une goutte tombe dans l'île et fait des ronds (une notification). */
@@ -551,7 +541,10 @@ class LiquidLayer {
     const visible = st !== "hidden" && st !== "peek" && !document.hidden && this.w > 4 && this.h > 4;
     const top = this.stack.top();
     if (top) this.shown = top;
-    const want = liquidEnabled() && (!!top || this.ambiences.size > 0);
+    // Île ouverte : on lit. Le décor (vagues de la musique, pluie, nuit…) reste
+    // pour la mini-île ; l'eau qui dit quelque chose (minuteur, fichier, batterie, voix) reste.
+    const decor = top ? top.id === "liquid-music" : true;
+    const want = liquidEnabled() && (!!top || this.ambiences.size > 0) && !(decor && st === "expanded");
     const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 1 / 60;
     this.last = t;
     if (!visible || !ctx) {

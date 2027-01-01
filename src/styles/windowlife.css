@@ -18,16 +18,16 @@
   color: #fff;
   min-width: 0;
 }
-.hole-mark { font-size: 15px; line-height: 1; }
+.hole-mark { font-size: var(--t-title); line-height: 1; }
 .hole-count {
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 10px;
+  border-radius: var(--r-btn);
   background: var(--hole-violet);
   color: #fff;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: var(--t-small);
+  font-weight: 600;
   line-height: 20px;
   text-align: center;
   font-variant-numeric: tabular-nums;
@@ -48,7 +48,7 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--r-btn);
   background: rgba(255, 255, 255, 0.08);
   cursor: pointer;
   transition: background 160ms var(--ease, ease), scale 180ms var(--spring, ease);
@@ -57,18 +57,18 @@
 .hole-win:active { scale: 0.9; }
 .hole-win:focus-visible { outline: 2px solid var(--hole-violet); outline-offset: 1px; }
 .hole-icon { width: 20px; height: 20px; object-fit: contain; pointer-events: none; }
-.hole-icon-none { font-size: 15px; line-height: 20px; text-align: center; }
+.hole-icon-none { font-size: var(--t-title); line-height: 20px; text-align: center; }
 .hole-all {
   margin-left: auto;
   flex: none;
   height: 26px;
   padding: 0 12px;
   border: 0;
-  border-radius: 13px;
+  border-radius: var(--r-card);
   background: rgba(139, 108, 255, 0.22);
   color: #d6ccff;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   font-weight: 600;
   cursor: pointer;
   transition: background 160ms var(--ease, ease), scale 160ms var(--ease, ease);

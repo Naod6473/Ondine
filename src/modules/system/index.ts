@@ -281,7 +281,7 @@ export const system: IslandModule = {
       // Le débit réseau en direct, sous les infos (mis à jour sur place à chaque mesure).
       const rateValue = el("span", {}, "–");
       const rateRow = el("div", { class: "sys-line sys-rate", title: "Reçu et envoyé en ce moment, toutes cartes réseau réunies" }, el("span", { class: "muted" }, "Débit"), rateValue);
-      const sysNode = el("div", { class: "sys" }, el("div", { class: "sys-top" }, cpu.node, mem.node, disk.node, el("div", { class: "sys-side" }, facts, rateRow, el("div", { class: "btn-row" }, copy, ticketBtn))), reboot.node, clocks.node, details);
+      const sysNode = el("div", { class: "sys", "data-island-fit": "" }, el("div", { class: "sys-top" }, cpu.node, mem.node, disk.node, el("div", { class: "sys-side" }, facts, rateRow, el("div", { class: "btn-row" }, copy, ticketBtn))), reboot.node, clocks.node, details);
       root.append(sysNode);
 
       let alive = true;
