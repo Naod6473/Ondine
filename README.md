@@ -919,6 +919,7 @@ Activez ou désactivez chaque module, et rangez les onglets (glisser une ligne,
 ou ↑ ↓ ; « Ordre d'origine » pour revenir au départ). On peut aussi glisser les
 onglets directement dans l'île.
 
+- **Onglets visibles** (les premiers sur une nouvelle installation, tous sur une île d'avant la 1.2.6) : la rangée montre les 7 premiers, les autres s'ouvrent avec « Tous les onglets ». Dans cette grille, glisser une case dans la rangée, ou son épingle, l'y garde
 - **Astuces à la première ouverture d'un onglet** (oui) : la petite bulle qui explique le geste principal d'un onglet, la première fois seulement (jamais en mode démo ni par-dessus une alerte)
 - **Revoir les astuces** : elles reviendront à la prochaine ouverture de chaque onglet
 

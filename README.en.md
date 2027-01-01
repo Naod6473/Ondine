@@ -871,6 +871,7 @@ Animations respect Windows' "Animation effects" (reduce motion) setting.
 Turn each module on or off, and order the tabs (drag a row, or use ↑ ↓;
 "Original order" resets it). You can also drag tabs directly in the island.
 
+- **Visible tabs** (the first ones on a new install, all of them on an island older than 1.2.6): the row shows the first 7, the others open from "All tabs". In that grid, dragging a tile into the row, or its pin, keeps it there
 - **Tips the first time a tab opens** (on): the small bubble that explains a tab's main gesture, the first time only (never in demo mode or over an alert)
 - **Show the tips again**: they'll come back the next time each tab opens
 
