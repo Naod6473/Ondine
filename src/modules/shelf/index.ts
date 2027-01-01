@@ -462,7 +462,7 @@ export const shelf: IslandModule = {
         const bar = el(
           "div",
           { class: "btn-row shelf-bar" },
-          el("span", { class: "muted" }, `${items.length} élément(s)`),
+          el("span", { class: "muted" }, `${items.length} élément${items.length > 1 ? "s" : ""}`),
           button("📄 Copier vers…", "Copier tout vers un dossier", () => actions.copyTo(api, all())),
           button("📦 Déplacer vers…", "Déplacer tout vers un dossier", () => actions.moveTo(api, all())),
           // Un favori = le nom du dossier ; copier ou déplacer dépend du réglage.

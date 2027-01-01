@@ -249,7 +249,6 @@
 .cn-person-input { font: inherit; font-size: 12.5px; width: 130px; }
 .cn-transcript { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow: auto; }
 .cn-leaves { font-size: 12px; color: var(--muted); line-height: 1.45; }
-.cn-fade-in { animation: cn-in 260ms var(--ease, ease) both; }
 @keyframes cn-in {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: none; }
@@ -262,6 +261,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .callnotes-dot,
-  .cn-fade-in { animation: none; }
   .cn-record, .cn-item, .callnotes-stop { transition: none; }
 }

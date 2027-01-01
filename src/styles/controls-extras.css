@@ -35,13 +35,6 @@
   padding: 4px 6px;
   border-radius: 16px;
 }
-.ctl-more-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border-radius: 999px;
-}
-.ctl-more-btn svg,
 .ctl-power svg,
 .ctl-back svg,
 .ctl-app-mute svg,
@@ -53,14 +46,6 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-.ctl-power-row {
-  display: flex;
-  gap: 4px;
-  margin-left: auto;
-}
-.ctl-power-row[hidden] {
-  display: none;
 }
 .ctl-power {
   position: relative;

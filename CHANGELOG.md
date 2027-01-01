@@ -1,5 +1,29 @@
 # Changements · Changelog
 
+## 1.2.6 · à venir
+
+- Passe de qualité. **La rangée d'onglets défile** quand ils sont nombreux
+  (molette, ou en glissant un onglet vers le bord), l'onglet ouvert revient
+  toujours en vue, et ⚙ et ▴ restent visibles : avec tous les onglets, ils
+  sortaient de l'île · Quality pass. **The tab row scrolls** when there are
+  many tabs (mouse wheel, or by dragging a tab towards the edge), the open tab
+  always comes back into view, and ⚙ and ▴ stay visible: with every tab on,
+  they ended up outside the island
+- Musique et Système : l'île grandit pour tout montrer, même avec une
+  notification au-dessus (les boutons de lecture étaient coupés) · Music and
+  System: the island grows to show everything, even with a notification on top
+  (the playback buttons were cut off)
+- Étagère et Presse-papiers : les boutons de chaque ligne restent discrets
+  tant qu'on ne la survole pas ; la recherche du Presse-papiers retrouve sa
+  place ; « 3 éléments », « 5 copies » au lieu de « (s) » · Shelf and
+  Clipboard: each row's buttons stay quiet until you hover it; the Clipboard
+  search has its room back; "3 items", "5 copies" instead of "(s)"
+- Écrans à 120, 144 ou 240 Hz : en mode Équilibré, Ondine n'est plus dessinée
+  deux à quatre fois plus souvent qu'il ne faut (Haute performance garde
+  chaque image) · 120, 144 or 240 Hz screens: in Balanced mode, Ondine is no
+  longer drawn two to four times more often than needed (High performance
+  keeps every frame)
+
 ## 1.2.5 · 28/10/2026
 
 - Contrôles, onglet réorganisé en **blocs qui se déplient** : sur l'accueil,

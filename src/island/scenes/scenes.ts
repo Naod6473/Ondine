@@ -910,6 +910,9 @@ export class Scenes {
         for (let i = start; a.ok; i += step) {
           const ic = tabs[i].querySelector<HTMLElement>(".tab-icon") ?? tabs[i];
           const r = ic.getBoundingClientRect();
+          // Un onglet sorti de la rangée (elle défile) : elle ne saute pas hors de l'île.
+          const row = target.parentElement?.getBoundingClientRect();
+          if (i !== to && row && (r.left < row.left || r.right > row.right)) continue;
           const size = this.walker.slotSize() * scale;
           // Sur l'icône (pas sur le nom de l'onglet), un peu au-dessus de son centre.
           if (!(await a.hop({ x: r.left + r.width / 2, y: Math.max(this.bounds().top + size, r.top + r.height * 0.7) }, scale, speed))) return;

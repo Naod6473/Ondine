@@ -668,6 +668,13 @@ du fil principal), et montrée seulement après que sa page a demandé son
 apparence (`mirror_look`) : jamais un rectangle blanc. Capacité : `mirror-*`
 dans `capabilities/default.json`.
 
+### La rangée d'onglets (`src/island/tab-scroll.ts`)
+
+`.tab-bar` contient `.tabs` (les onglets, qui défilent) et `.tab-tools` (💧, ⚙,
+▴ : hors du défilement, donc toujours visibles). `TabScroll` transforme la
+molette en défilement de côté, pose le fondu des bords (`more-left`,
+`more-right`) et ramène l'onglet ouvert en vue (`revealScroll`, testé par Node).
+
 ## Le système de modules
 
 Chaque fonction est un module indépendant, activable dans Réglages → Modules.

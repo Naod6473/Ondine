@@ -36,6 +36,7 @@ import { Jelly } from "./jelly";
 import { elasticityOf } from "./spring";
 import { sounds, setSoundPrefs } from "./sounds";
 import { enableTabDrag, flip } from "./tab-drag";
+import { TabScroll } from "./tab-scroll";
 import { applyIslandTheme } from "./light-island";
 import { attachWheelVolume } from "./volume-wheel";
 import { ACTION_MODULE, CONFIRM_MS, DoubleClick, doubleClickActionOf } from "./mascot-double-click";
@@ -162,7 +163,7 @@ export class Island {
   /** Un onglet précis vient d'être demandé (openIsland) : l'ouverture ne repasse pas par l'Accueil. */
   private tabAsked = false;
   /** La vue agrandie affichée : ses onglets, leur pastille et la zone du contenu. */
-  private expandedUi: { tabs: Map<string, HTMLElement>; pill: TabPill; stage: HTMLElement; body: HTMLElement } | null = null;
+  private expandedUi: { tabs: Map<string, HTMLElement>; pill: TabPill; scroll: TabScroll; stage: HTMLElement; body: HTMLElement } | null = null;
   /** Dernier état dessiné, pour animer l'arrivée du contenu quand il change. */
   private renderedState: IslandState | null = null;
   /** L'île en mode dépôt a demandé le panneau haut (fitDrop) : il faudra le rendre. */
@@ -941,13 +942,14 @@ export class Island {
     const gap = parseFloat(getComputedStyle(header).columnGap) || 0;
     let need = 0;
     let n = 0;
-    for (const child of header.children) {
-      if (!(child instanceof HTMLElement) || child.classList.contains("spacer")) continue;
+    const tools = header.nextElementSibling;
+    for (const child of [...header.children, ...(tools ? [tools] : [])]) {
+      if (!(child instanceof HTMLElement) || child.classList.contains("tab-pill")) continue;
       need += child.offsetWidth;
       n++;
     }
     // Les marges de l'île autour de la vue.
-    return need + gap * Math.max(0, n - 1) + (this.shell.offsetWidth - header.clientWidth);
+    return need + gap * Math.max(0, n - 1) + (this.shell.offsetWidth - (header.parentElement?.clientWidth ?? 0));
   }
 
   /** Le bord de l'écran où se trouve l'île (posé sur <body> par applySettings). */
@@ -1574,6 +1576,7 @@ export class Island {
     this.unmountView();
     this.unmountView = () => {};
     this.expandedUi?.pill.stop();
+    this.expandedUi?.scroll.stop();
     this.expandedUi = null;
     clear(this.content);
 
@@ -1676,8 +1679,8 @@ export class Island {
     // Au-delà de 4 onglets, la place manque : les onglets inactifs ne montrent
     // que leur icône (le nom apparaît au survol), l'onglet actif garde son nom.
     if (tabs.length > 4) header.classList.add("icons-only");
-    // Encore plus d'onglets : on les resserre, pour que ⚙ reste toujours visible
-    // (en attendant le défilement à la souris prévu plus tard).
+    // Encore plus d'onglets : on les resserre ; ceux qui ne tiennent pas défilent
+    // (tab-scroll.ts), et ⚙ reste toujours visible à droite (.tab-tools).
     if (tabs.length > 8) header.classList.add("dense");
     // Et au-delà de 12 : encore plus serrés, nom de l'onglet actif raccourci.
     if (tabs.length > 12) header.classList.add("tight");
@@ -1703,14 +1706,17 @@ export class Island {
       buttons.set(m.id, button);
       header.append(button);
     }
-    header.append(
-      el("span", { class: "spacer" }),
+    const tools = el(
+      "div",
+      { class: "tab-tools" },
       // Ondine est sur le bureau : un bouton la fait rentrer dans l'île.
       ...(petOn(settingsStore.current) ? [el("button", { class: "icon-btn", title: "Faire rentrer Ondine dans l'île", "aria-label": "Faire rentrer Ondine dans l'île", onclick: () => void Bridge.petBack() }, "💧")] : []),
       el("button", { class: "icon-btn", title: "Réglages", "aria-label": "Réglages", onclick: () => void Bridge.openSettingsWindow() }, "⚙"),
       el("button", { class: "icon-btn", title: "Réduire (Échap pour fermer)", "aria-label": "Réduire", onclick: () => this.fsm.shrink() }, "▴"),
     );
+    const bar = el("div", { class: "tab-bar" }, header, tools);
     header.addEventListener("keydown", (e) => this.tabKeys(e, header));
+    const scroll = new TabScroll(header);
     const pill = new TabPill(header);
     // Glisser un onglet le déplace ; le nouvel ordre est enregistré.
     enableTabDrag(header, {
@@ -1740,12 +1746,15 @@ export class Island {
       const id = t.module.manifest.id;
       dots.append(el("button", { class: id === this.activeTab ? "on" : "", "data-id": id, tabindex: -1, title: t.module.manifest.name, onclick: () => this.switchTab(id) }));
     }
-    this.content.append(header, banner, stage, dots);
-    this.expandedUi = { tabs: buttons, pill, stage, body };
+    this.content.append(bar, banner, stage, dots);
+    this.expandedUi = { tabs: buttons, pill, scroll, stage, body };
 
     const active = this.activeTab ? buttons.get(this.activeTab) : undefined;
     // La pastille se place une fois la mise en page faite.
-    if (active) requestAnimationFrame(() => pill.jumpTo(active));
+    if (active) requestAnimationFrame(() => {
+      pill.jumpTo(active);
+      scroll.reveal(active, false);
+    });
     if (active && this.focusTabsOnOpen) active.focus();
     this.focusTabsOnOpen = false;
 
@@ -1802,8 +1811,7 @@ export class Island {
     const header = ui.pill.el.parentElement!;
     const buttons = ids.map((id) => ui.tabs.get(id)!);
     const before = new Map(buttons.map((b) => [b, b.offsetLeft]));
-    const spacer = header.querySelector(".spacer");
-    for (const b of buttons) header.insertBefore(b, spacer);
+    for (const b of buttons) header.append(b);
     flip(buttons, before);
     const active = this.activeTab ? ui.tabs.get(this.activeTab) : undefined;
     if (active) ui.pill.moveTo(active);
@@ -1833,6 +1841,7 @@ export class Island {
       button.tabIndex = tabId === id ? 0 : -1;
     }
     ui.pill.moveTo(ui.tabs.get(id)!);
+    ui.scroll.reveal(ui.tabs.get(id)!);
     for (const dot of this.content.querySelectorAll<HTMLElement>(".page-dots > button")) dot.classList.toggle("on", dot.dataset.id === id);
 
     // Le contenu : on démonte l'ancien module, mais on garde son dessin le

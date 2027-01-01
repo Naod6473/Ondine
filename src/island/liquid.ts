@@ -192,11 +192,6 @@ export function liquidEnabled(): boolean {
   return m?.enabled !== false && m?.values?.liquid !== false;
 }
 
-/** Le liquide est permis ET le moment `key` (une case du module, ex. "liquidTimer") n'est pas coupé. */
-export function liquidAllowed(key: string): boolean {
-  return liquidEnabled() && settingsStore.current.modules?.halos?.values?.[key] !== false;
-}
-
 /** Remplit l'île de liquide. Renvoie l'id (pour updateLiquid, hideLiquid). */
 export function showLiquid(o: LiquidOptions = {}): string {
   const id = o.id && /^[\w.:-]{1,64}$/.test(o.id) ? o.id : `liquid-${++counter}`;
@@ -212,11 +207,6 @@ export function updateLiquid(id: string, o: Partial<Omit<LiquidOptions, "id">>):
 /** Le liquide s'en va (en douceur). */
 export function hideLiquid(id: string): void {
   layer?.hide(id);
-}
-
-/** Une demande est-elle montrée avec cet id ? */
-export function liquidShown(id: string): boolean {
-  return layer?.has(id) ?? false;
 }
 
 /** Une goutte tombe dans l'île et fait des ronds (une notification). */

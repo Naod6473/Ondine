@@ -161,7 +161,7 @@ body[data-island-style="notch"]:not(.retro) .island:has(.media-card, .media-comp
    blanches. Les onglets restent (le menu et les raccourcis de l'île) ; les
    icônes des onglets inactifs passent en blanc estompé, l'actif garde ses
    couleurs. */
-body[data-island-style="notch"] .tabs {
+body[data-island-style="notch"] .tab-bar {
   border-bottom: 0;
   padding-bottom: 4px;
 }

@@ -339,11 +339,6 @@ export function lineIcon(name: string): Node {
   return url ? lineSpan(url) : icon(name);
 }
 
-/** Ce pictogramme a-t-il une icône au trait ? */
-export function hasLineIcon(name: string): boolean {
-  return !!(LINE[name] ?? glyphLine(name));
-}
-
 function lineSpan(url: string): HTMLElement {
   const span = document.createElement("span");
   span.className = "icon-line";

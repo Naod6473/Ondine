@@ -43,9 +43,6 @@ export const RUBRIC_ICONS: Record<NavGroup, string> = {
   "À propos": "✨",
 };
 
-/** Sous cette largeur (px), la 2e colonne devient une bande de pages au-dessus du contenu. */
-export const NARROW_PX = 900;
-
 /** Les pages d'une rubrique, dans l'ordre de la liste. */
 export function pagesOf(rubric: NavGroup, pages: NavPage[]): NavPage[] {
   return pages.filter((p) => p.group === rubric);

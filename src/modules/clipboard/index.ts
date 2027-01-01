@@ -222,7 +222,7 @@ export const clipboard: IslandModule = {
           title: "Colle le contenu actuel du presse-papiers en texte brut (sans gras, couleurs ni liens) dans la fenêtre d'avant",
           onclick: api.handler(() => paste(api, "paste_plain")),
         },
-        "Coller sans mise en forme",
+        "Texte brut",
       );
       const body = el("div", { class: "clip-body" });
       root.append(el("div", { class: "clip-head" }, search, tabs, plain), body);
@@ -381,7 +381,7 @@ export const clipboard: IslandModule = {
         const footer = el(
           "div",
           { class: "btn-row clip-foot" },
-          el("span", { class: "muted" }, `${last.total} copie(s)${pinned ? `, ${pinned} épinglée(s)` : ""}`),
+          el("span", { class: "muted" }, `${last.total} copie${last.total > 1 ? "s" : ""}${pinned ? `, ${pinned} épinglée${pinned > 1 ? "s" : ""}` : ""}`),
           el(
             "button",
             {

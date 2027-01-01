@@ -15,16 +15,16 @@
 // Jamais en mode démo (la version n'est alors pas notée : elle le sera au
 // premier démarrage hors démo), ni dans un navigateur.
 //
-// CHANGELOG.md est intégré à l'appli au moment de la construction (« ?raw » de
-// Vite) : rien n'est téléchargé. La lecture du fichier est dans changelog.ts.
+// CHANGELOG.md est intégré à l'appli au moment de la construction et lu à la
+// demande (changelog-file.ts) : rien n'est téléchargé. La lecture du fichier est dans changelog.ts.
 // Le bouton « Voir les nouveautés » (Réglages → À propos) et la scène
 // « Quoi de neuf » du mode démo publient « app.whats-new » : l'île montre le
 // même panneau, sans rien noter (le message peut porter une version :
 // { version: "1.2.0" }, pour voir celui d'une autre version dans un navigateur).
 
-import changelog from "../../CHANGELOG.md?raw";
 import { Bridge, IS_TAURI } from "./bridge";
 import type { Bus } from "./bus";
+import { loadChangelog } from "./changelog-file";
 import { whatsNewAction, whatsNewLines } from "./changelog";
 import { currentLang } from "./i18n";
 import { errorText, logger } from "./log";
@@ -42,7 +42,7 @@ const log = logger("whats-new");
 export function startWhatsNew(bus: Bus, notifications: NotificationQueue, version: string | null) {
   bus.on("app.whats-new", (msg) => {
     const asked = (msg.payload as { version?: string } | null)?.version;
-    showWhatsNew(notifications, (typeof asked === "string" && asked) || version || "dev", bus);
+    void showWhatsNew(notifications, (typeof asked === "string" && asked) || version || "dev", bus);
   });
   if (!IS_TAURI || !version) return;
   const g = settingsStore.current.general;
@@ -53,7 +53,7 @@ export function startWhatsNew(bus: Bus, notifications: NotificationQueue, versio
   });
   if (action === "show") {
     log.info(`nouvelle version : ${g.lastSeenVersion || "(non notée)"} → ${version}`);
-    showWhatsNew(notifications, version, bus);
+    void showWhatsNew(notifications, version, bus);
     // Une nouvelle version : Ondine a des étoiles plein les yeux (si sa mascotte sait le faire).
     bus.emit("mascot.emote", { emotion: "starstruck" }, "whats-new");
   }
@@ -63,8 +63,8 @@ export function startWhatsNew(bus: Bus, notifications: NotificationQueue, versio
  * La notification « Quoi de neuf », pour `version` : le texte seul, ou le
  * panneau avec les nouvelles mascottes quand la version en apporte.
  */
-export function showWhatsNew(notifications: NotificationQueue, version: string, bus?: Bus) {
-  const lines = whatsNewLines(changelog, version, currentLang());
+export async function showWhatsNew(notifications: NotificationQueue, version: string, bus?: Bus) {
+  const lines = whatsNewLines(await loadChangelog(), version, currentLang());
   const mascots = newMascotsFor(version);
   // Une puce par ligne (la carte de l'île passe à la ligne sur « \n »).
   const body = lines?.length ? lines.map((l) => `• ${l}`).join("\n") : "Toutes les nouveautés de cette version sont sur GitHub.";
