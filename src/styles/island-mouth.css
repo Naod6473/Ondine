@@ -193,7 +193,7 @@ body.mouth-away .nano-dots {
   background: transparent;
   box-shadow: none;
   padding: 27px 14px 12px;
-  border-radius: 28px;
+  border-radius: var(--r-panel);
 }
 .pet[data-mouth="1"] .pet-bubble::before {
   display: none;
@@ -214,7 +214,7 @@ body.mouth-away .nano-dots {
   align-items: center;
   padding: 0 18px;
   color: var(--island-fg);
-  font-size: 12.5px;
+  font-size: var(--t-small);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

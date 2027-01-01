@@ -24,7 +24,7 @@
   height: 36px;
   box-sizing: border-box;
   padding: 0 16px;
-  border-radius: 18px;
+  border-radius: var(--r-panel);
   display: flex;
   align-items: center;
   gap: 7px;
@@ -32,7 +32,7 @@
   /* Dans l'île : un peu plus clair qu'elle, comme les pilules du dépôt. */
   background: color-mix(in srgb, var(--island-fg) 10%, var(--island-bg));
   color: var(--island-fg);
-  font: 600 14px/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 600 var(--t-text)/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   box-shadow:
     0 8px 20px -6px rgba(0, 0, 0, 0.6),
     0 0 0 1px color-mix(in srgb, var(--island-fg) 12%, transparent) inset;
@@ -108,7 +108,7 @@ body.motion-studio .convert-pill {
 .convert-res {
   gap: 10px;
   padding-right: 5px;
-  font-weight: 500;
+  font-weight: 600;
   max-width: calc(100vw - 44px);
 }
 .convert-res.live {
@@ -122,17 +122,17 @@ body.motion-studio .convert-pill {
 }
 .convert-res em {
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
 }
 .convert-btn {
   flex: none;
   height: 26px;
   padding: 0 12px;
   border: 0;
-  border-radius: 13px;
+  border-radius: var(--r-card);
   background: color-mix(in srgb, var(--island-fg) 14%, transparent);
   color: inherit;
-  font: 600 13px/1 inherit;
+  font: 600 var(--t-text)/1 inherit;
   font-family: inherit;
   cursor: pointer;
 }
@@ -161,7 +161,7 @@ body.motion-studio .convert-pill {
   height: 44px;
   padding: 3px;
   box-sizing: border-box;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: var(--island-bg);
   color: var(--island-fg);
   box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.6);
@@ -182,7 +182,7 @@ body.motion-studio .convert-pill {
   opacity: 0;
 }
 .convert-spark:nth-child(even) {
-  background: #ffd84a;
+  background: #ffb454;
 }
 
 /* Pendant le travail, la mini-île est plus haute : la pilule de progression,
@@ -243,13 +243,13 @@ body[data-island-style="mouth"][data-edge="bottom"] .island[data-state="compact"
   line-height: 1.15;
 }
 .convert-compact-title {
-  font-size: 12.5px;
+  font-size: var(--t-small);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .convert-compact-line {
-  font-size: 11.5px;
+  font-size: var(--t-note);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;

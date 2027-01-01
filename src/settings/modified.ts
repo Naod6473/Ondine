@@ -48,6 +48,7 @@ export const ISLAND_PATHS: Record<string, Record<string, string[]>> = {
     "Volume des sons": ["island.soundVolume"],
   },
   tabs: {
+    "Onglets visibles": ["island.rowTabs"],
     "Astuces à la première ouverture d'un onglet": ["island.tips"],
     "Propositions d'Ondine": ["island.suggestions"],
   },

@@ -68,7 +68,7 @@
   display: none;
   flex-direction: column;
   padding: 10px 12px 12px;
-  border-radius: 22px;
+  border-radius: var(--r-panel);
   background: var(--island-bg);
   box-shadow: 0 0 0 1px var(--line);
   user-select: text;
@@ -148,7 +148,7 @@
   padding: 4px 7px;
 }
 .pet-bubble .tab-icon {
-  font-size: 15px;
+  font-size: var(--t-title);
 }
 /* Parler à Ondine : la conversation grandit avec la bulle (qui suit son contenu). */
 .pet-bubble .ask-thread {
@@ -168,7 +168,7 @@
   gap: 8px;
   margin-top: 8px;
   padding: 6px 10px;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.07);
 }
 .pet-toast[hidden] {
@@ -232,11 +232,11 @@
   height: 26px;
   padding: 0 5px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--island-bg);
   color: var(--island-fg);
   box-shadow: 0 0 0 1px var(--line), 0 2px 6px rgba(0, 0, 0, 0.35);
-  font-size: 13px;
+  font-size: var(--t-text);
   line-height: 26px;
   cursor: pointer;
   animation: pet-badge-in 300ms var(--ease) both;
@@ -247,7 +247,7 @@
 .pet-badge.alert {
   background: #e5484d;
   color: #fff;
-  font-weight: 700;
+  font-weight: 600;
 }
 @keyframes pet-badge-in {
   from {
@@ -287,7 +287,7 @@
   height: 600px;
   z-index: 1;
   color: var(--island-fg);
-  font: 600 11px/1.15 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  font: 600 var(--t-note)/1.15 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
   user-select: none;
 }
 
@@ -331,14 +331,14 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: center;
-  font-size: 10px;
+  font-size: var(--t-note);
   color: color-mix(in srgb, var(--island-fg) 82%, transparent);
 }
 /* Le nom d'un choix à icône : sur deux lignes au plus (« Copier vers »). */
 .pr-sub .pr-name:not(.pr-fmt) {
   max-width: calc(var(--d) - 6px);
   white-space: normal;
-  font-size: 9px;
+  font-size: var(--t-note);
   line-height: 1.3;
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -354,8 +354,8 @@
   height: 18px;
 }
 .pr-fmt {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--t-text);
+  font-weight: 600;
   letter-spacing: 0.02em;
   color: var(--island-fg);
 }
@@ -374,10 +374,10 @@
   position: relative;
   z-index: 3;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: color-mix(in srgb, var(--island-fg) 14%, transparent);
-  font-size: 10.5px;
-  font-weight: 700;
+  font-size: var(--t-note);
+  font-weight: 600;
   letter-spacing: 0.03em;
   white-space: nowrap;
 }
@@ -389,7 +389,7 @@
   height: 22px;
 }
 .pr-mother .pr-name {
-  font-size: 10.5px;
+  font-size: var(--t-note);
   color: var(--island-fg);
 }
 .pr-key {
@@ -397,11 +397,11 @@
   top: -4px;
   right: -2px;
   padding: 2px 4px;
-  border-radius: 5px;
+  border-radius: var(--r-detail);
   background: var(--island-bg);
   box-shadow: 0 0 0 1px var(--line);
-  font-size: 9px;
-  font-weight: 700;
+  font-size: var(--t-note);
+  font-weight: 600;
   color: color-mix(in srgb, var(--island-fg) 75%, transparent);
 }
 /* L'anneau qui se remplit pendant le survol de 0,4 s (--p : 0 → 1). */
@@ -538,12 +538,12 @@ body.motion-studio .pr-fav:not(.hot) {
   filter: drop-shadow(0 0 3px color-mix(in srgb, var(--accent) 80%, transparent));
 }
 .pr-fav .pr-name {
-  font-size: 11.5px;
-  font-weight: 700;
+  font-size: var(--t-note);
+  font-weight: 600;
   color: var(--island-fg);
 }
 .pr-fav .pr-name.pr-small {
-  font-size: 9px;
+  font-size: var(--t-note);
   font-weight: 600;
 }
 .pr-fav .pr-icon,
@@ -561,11 +561,11 @@ body.motion-studio .pr-fav:not(.hot) {
   height: 18px;
   padding: 0 4px;
   box-sizing: border-box;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--accent);
   color: #06223a;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: var(--t-note);
+  font-weight: 600;
   line-height: 18px;
   text-align: center;
 }
@@ -579,11 +579,11 @@ body.motion-studio .pr-fav:not(.hot) {
   align-items: center;
   gap: 5px;
   padding: 5px 10px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--island-bg);
   box-shadow: 0 0 0 1px var(--line);
   white-space: nowrap;
-  font-size: 11px;
+  font-size: var(--t-note);
   cursor: pointer;
   overflow: hidden;
   transition: background 150ms ease;
@@ -631,11 +631,11 @@ body.motion-studio .pr-fav:not(.hot) {
   translate: -50% -50%;
   max-width: 440px;
   padding: 5px 12px;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: var(--island-bg);
   box-shadow: 0 0 0 1px var(--line);
-  font-size: 11.5px;
-  font-weight: 500;
+  font-size: var(--t-note);
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

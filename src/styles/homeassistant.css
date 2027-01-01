@@ -17,11 +17,11 @@
 .ha-area {
   flex: 1 1 auto;
   padding: 8px 10px 10px;
-  border-radius: 20px;
+  border-radius: var(--r-panel);
   min-width: 0;
 }
 .ha-area-name {
-  font-size: 11px;
+  font-size: var(--t-note);
   font-weight: 600;
   color: var(--muted);
   margin: 0 2px 6px;
@@ -38,7 +38,7 @@
   max-width: 62px;
 }
 .ha-state {
-  font-size: 10px;
+  font-size: var(--t-note);
   color: var(--muted);
   max-width: 62px;
   overflow: hidden;
@@ -51,7 +51,7 @@
 }
 /* Allumée : la bille brille (couleur selon l'appareil). */
 .ha-tile.on[data-kind="light"] .ctl-dot {
-  --glow: #ffb340;
+  --glow: #ffb454;
 }
 .ha-tile.on[data-kind="cover"] .ctl-dot {
   --glow: #4fb8ff;
@@ -63,7 +63,7 @@
   --glow: #a26bff;
 }
 .ha-tile.on:is([data-kind="lock"], [data-kind="alarm_control_panel"]) .ctl-dot {
-  --glow: #ff4f4f;
+  --glow: #ff6b5e;
 }
 /* Un appareil sensible : un petit cadenas discret au coin. */
 .ha-tile.sensitive .ctl-dot::after {
@@ -74,7 +74,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #ff9f0a;
+  background: #ffb454;
   box-shadow: 0 0 0 2px var(--island-bg);
 }
 .ha-detail,
@@ -83,10 +83,10 @@
   align-items: center;
   gap: 8px;
   padding: 6px 10px;
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.07);
-  border: 1px solid var(--line);
-  font-size: 12px;
+  border: 1px solid transparent;
+  font-size: var(--t-small);
   animation: ha-in 320ms var(--ease) both;
 }
 .ha-detail[hidden] {
@@ -111,8 +111,8 @@
   font-variant-numeric: tabular-nums;
 }
 .ha-confirm {
-  background: color-mix(in srgb, #ff9f0a 16%, transparent);
-  border-color: color-mix(in srgb, #ff9f0a 40%, transparent);
+  background: color-mix(in srgb, #ffb454 16%, transparent);
+  border-color: color-mix(in srgb, #ffb454 40%, transparent);
 }
 .ha-confirm-text {
   margin-right: auto;
@@ -123,7 +123,7 @@
   align-items: flex-start;
   gap: 6px;
   padding: 6px 2px;
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .ha-empty p {
   margin: 0;
@@ -132,7 +132,7 @@
   display: none;
 }
 .ha-note {
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 @keyframes ha-in {
   from {
@@ -179,7 +179,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .ha-picker {
   margin-top: 8px;
@@ -190,13 +190,13 @@
   margin-top: 8px;
 }
 .ha-pick-title {
-  font-size: 12px;
+  font-size: var(--t-small);
   font-weight: 600;
   opacity: 0.7;
   margin-bottom: 2px;
 }
 .ha-pick code {
-  font-size: 11px;
+  font-size: var(--t-note);
   margin-left: auto;
   overflow: hidden;
   text-overflow: ellipsis;

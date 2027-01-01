@@ -198,7 +198,7 @@ body[data-island-style="notch"] .segmented {
 /* Les boutons : des pilules, le bouton principal en blanc. */
 body[data-island-style="notch"] .view-expanded .btn {
   border-color: transparent;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.12);
 }
 body[data-island-style="notch"] .view-expanded .btn:hover {
@@ -231,7 +231,7 @@ body[data-island-style="notch"] .island[data-state="expanded"] .page-dots {
   all: unset;
   width: 4px;
   height: 4px;
-  border-radius: 2px;
+  border-radius: var(--r-detail);
   background: rgba(255, 255, 255, 0.4);
   cursor: pointer;
   transition:

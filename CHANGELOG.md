@@ -27,6 +27,23 @@
   restent plus en français ; « Redémarrage en attente » passe à la ligne au
   lieu d'être coupé · In English: battery, memory, Calendar and rule summaries
   no longer stay in French; "Restart pending" wraps instead of being cut off
+- **Rangée d'onglets courte** : vos 7 premiers onglets, et un bouton « Tous
+  les onglets » pour les autres. Une case glissée dans la rangée, ou son
+  épingle, l'y garde. D'office sur une nouvelle installation ; une île déjà
+  installée ne change pas (Réglages → L'île → Onglets → Onglets visibles) ·
+  **Short tab row**: your first 7 tabs, and an "All tabs" button for the rest.
+  Drag a tile into the row, or use its pin, to keep it there. On by default
+  for new installs; an existing island does not change (Settings → Island →
+  Tabs → Visible tabs)
+- **Un design plus uni** : six tailles de texte, quatre arrondis et les mêmes
+  couleurs d'état partout, des icônes au trait dans le contenu, des cartes
+  sans contour, plus de titres en capitales · **A more consistent design**:
+  six text sizes, four corner radii and the same status colors everywhere,
+  line icons in the content, borderless cards, no more all-caps titles
+- Les effets passent derrière le texte (feux d'artifice, neige…), et l'île
+  ouverte ne garde que l'eau utile : minuteur, fichier, batterie, voix ·
+  Effects go behind the text (fireworks, snow…), and the open island only
+  keeps meaningful water: timer, file, battery, voice
 
 ## 1.2.5 · 28/10/2026
 

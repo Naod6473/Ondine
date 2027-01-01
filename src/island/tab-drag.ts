@@ -28,7 +28,7 @@ export interface TabDragOptions {
 
 /** Les onglets du bandeau, dans l'ordre affiché. */
 function tabsOf(header: HTMLElement): HTMLElement[] {
-  return [...header.querySelectorAll<HTMLElement>(":scope > .tab")];
+  return [...header.querySelectorAll<HTMLElement>(":scope > .tab:not(.tab-more)")];
 }
 
 /** Anime les onglets `others` depuis leur ancienne position (FLIP). */
@@ -48,7 +48,7 @@ export function enableTabDrag(header: HTMLElement, options: TabDragOptions) {
   let swallowClick = false;
 
   header.addEventListener("pointerdown", (e) => {
-    const tab = (e.target as HTMLElement).closest<HTMLElement>(".tab");
+    const tab = (e.target as HTMLElement).closest<HTMLElement>(".tab:not(.tab-more)");
     if (!tab || e.button !== 0 || tab.parentElement !== header) return;
     pressed = { tab, pointerId: e.pointerId, startX: e.clientX, startLeft: tab.offsetLeft, startScroll: header.scrollLeft };
     dragging = false;
@@ -80,7 +80,7 @@ export function enableTabDrag(header: HTMLElement, options: TabDragOptions) {
     const current = tabsOf(header).indexOf(tab);
     if (index !== current) {
       const before = new Map(others.map((t) => [t, t.offsetLeft]));
-      const ref = others[index] ?? others[others.length - 1]?.nextSibling ?? null;
+      const ref = others[index] ?? others[others.length - 1]?.nextElementSibling ?? null;
       header.insertBefore(tab, ref);
       flip(others, before);
     }

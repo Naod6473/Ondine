@@ -26,7 +26,7 @@ import { pacedInterval, setText } from "../../core/perf";
 import { settingsStore } from "../../core/settings-store";
 import { calmMode } from "../../mascot/mascot-state";
 import { el } from "../../island/dom";
-import { icon } from "../../island/icon";
+import { lineIcon } from "../../island/icon";
 import { reducedMotion } from "../../island/tab-pill";
 import {
   arrangeCards,
@@ -126,7 +126,7 @@ interface CardUi {
 
 function cardUi(key: string, title: string, glyph: string): CardUi {
   const t = el("span", { class: "home-card-title" }, title);
-  const head = el("div", { class: "home-card-head" }, el("span", { class: "home-card-icon", "aria-hidden": "true" }, icon(glyph)), t);
+  const head = el("div", { class: "home-card-head" }, el("span", { class: "home-card-icon", "aria-hidden": "true" }, lineIcon(glyph)), t);
   const value = el("b", { class: "home-card-value" });
   const sub = el("span", { class: "home-card-sub" });
   const barFill = el("i");
@@ -197,7 +197,7 @@ function paintCard(ui: CardUi, view: HomeCardView, fallbackTitle: string, size: 
               if (entry && action) entry.guard("action", () => void Promise.resolve(action.run()).catch((err) => api.log.warn(`action de carte : ${String(err)}`)), undefined);
             },
           },
-          icon(a.icon),
+          lineIcon(a.icon),
         ),
       ),
     );
@@ -406,7 +406,7 @@ function mountHome(root: HTMLElement, api: ModuleApi): () => void {
     if (key !== quickKey) {
       quickKey = key;
       quick.replaceChildren(
-        ...actions.map((a) => el("button", { class: "home-quick-btn", "data-id": a.id, onclick: api.handler(() => runQuick(api, a.id)) }, el("span", { "aria-hidden": "true" }, icon(a.icon)), el("span", {}, a.label))),
+        ...actions.map((a) => el("button", { class: "home-quick-btn", "data-id": a.id, onclick: api.handler(() => runQuick(api, a.id)) }, el("span", { "aria-hidden": "true" }, lineIcon(a.icon)), el("span", {}, a.label))),
       );
     }
     quick.hidden = actions.length === 0;

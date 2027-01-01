@@ -16,7 +16,7 @@ import { isAlert, type IslandNotification, type NotificationQueue } from "../cor
 import { settingsStore } from "../core/settings-store";
 import { noteTabOpen } from "../core/suggestions";
 import { homeOnOpen } from "../core/home-cards";
-import { applyTabOrder, mergeOrder } from "../core/tab-order";
+import { applyTabOrder, mergeOrder, pinTab, rowIds, savedOrder } from "../core/tab-order";
 import type { Settings } from "../core/types";
 import { EasterEggs } from "../eggs/eggs";
 import { findMascot } from "../mascot/catalog";
@@ -25,7 +25,7 @@ import { MascotController } from "../mascot/mascot-state";
 import { createRenderer, type MascotRenderer } from "../mascot/renderer";
 import type { MascotManifest } from "../mascot/types";
 import { clear, el } from "./dom";
-import { icon } from "./icon";
+import { icon, lineIcon, lineNamed } from "./icon";
 import { IslandStateMachine, redrawOnModulesChange, type IslandState } from "./island-state";
 import { IslandForms, islandStyle } from "./island-forms";
 import { contentHeight, FIT_ATTR, FIT_HOLD_ATTR, FIT_MAX_H, FIT_MAX_W, FIT_MAX_W_SIDE, FIT_W_ATTR, fitHeight, fitMode, fitWidth, naturalWidth, settle } from "./fit";
@@ -36,6 +36,7 @@ import { Jelly } from "./jelly";
 import { elasticityOf } from "./spring";
 import { sounds, setSoundPrefs } from "./sounds";
 import { enableTabDrag, flip } from "./tab-drag";
+import { ALL_TABS, ALL_TABS_NAME, mountAllTabs } from "./all-tabs";
 import { TabScroll } from "./tab-scroll";
 import { applyIslandTheme } from "./light-island";
 import { attachWheelVolume } from "./volume-wheel";
@@ -160,6 +161,8 @@ export class Island {
   private unmountView: () => void = () => {};
   /** Onglet (id de module) ouvert dans la vue agrandie. */
   private activeTab: string | null = null;
+  /** Rangée courte : l'onglet ouvert depuis « Tous les onglets », ajouté au bout le temps de s'en servir. */
+  private extraTab: string | null = null;
   /** Un onglet précis vient d'être demandé (openIsland) : l'ouverture ne repasse pas par l'Accueil. */
   private tabAsked = false;
   /** La vue agrandie affichée : ses onglets, leur pastille et la zone du contenu. */
@@ -559,7 +562,12 @@ export class Island {
     if (to === "expanded") void Bridge.islandSetFocus(true);
     if (from === "expanded") void Bridge.islandSetFocus(false);
     // L'astuce d'un onglet ne vit que dans l'île ouverte (jamais par-dessus une alerte).
-    if (from === "expanded") this.tips.hide();
+    if (from === "expanded") {
+      this.tips.hide();
+      // Rangée courte : l'île se rouvre sans l'onglet de passage, ni la grille.
+      this.extraTab = null;
+      if (this.activeTab === ALL_TABS) this.activeTab = null;
+    }
     if (to !== "hidden") this.mascot?.activity();
     // L'île se rouvre sur l'Accueil (réglage du module home), sauf onglet demandé.
     if (to === "expanded" && (from === "hidden" || from === "peek" || from === "compact") && !this.tabAsked && homeOnOpen(settingsStore.current, settingsStore.moduleEnabled("home"))) {
@@ -1564,7 +1572,8 @@ export class Island {
 
     // Choix de l'onglet de la vue agrandie : le dernier ouvert s'il est encore là.
     const tabs = this.orderedTabs();
-    if (!tabs.some((t) => t.module.manifest.id === this.activeTab)) this.activeTab = tabs[0]?.module.manifest.id ?? null;
+    const known = this.activeTab === ALL_TABS ? this.shortRow(tabs.length) : tabs.some((t) => t.module.manifest.id === this.activeTab);
+    if (!known) this.activeTab = tabs[0]?.module.manifest.id ?? null;
 
     const compactOwner = state === "compact" ? (this.registry.withView("compact")[0]?.module.manifest.id ?? "") : "";
     const key = [state, state === "expanded" ? this.activeTab : "", state === "compact" || state === "alert" ? n?.id : "", compactOwner].join("|");
@@ -1667,11 +1676,58 @@ export class Island {
 
   /** Les modules qui ont un onglet, dans l'ordre choisi par l'utilisateur. */
   private orderedTabs() {
-    return applyTabOrder(this.registry.withView("expanded"), (t) => t.module.manifest.id, settingsStore.current.island.tabOrder ?? []);
+    return applyTabOrder(this.registry.withView("expanded"), (t) => t.module.manifest.id, savedOrder(settingsStore.current.island));
+  }
+
+  /** La rangée est-elle courte (avec « Tous les onglets » au bout) ? */
+  private shortRow(count: number): boolean {
+    const n = settingsStore.current.island.rowTabs ?? 0;
+    return n > 0 && count > n;
+  }
+
+  /** Les onglets de la rangée. Celui qui est ouvert y est toujours. */
+  private rowTabs() {
+    const tabs = this.orderedTabs();
+    const ids = tabs.map((t) => t.module.manifest.id);
+    const n = settingsStore.current.island.rowTabs ?? 0;
+    if (this.activeTab && this.activeTab !== ALL_TABS && ids.indexOf(this.activeTab) >= n) this.extraTab = this.activeTab;
+    const row = new Set(rowIds(ids, n, this.extraTab));
+    return tabs.filter((t) => row.has(t.module.manifest.id));
+  }
+
+  /** L'ordre complet, modules éteints compris. */
+  private saveTabs(ids: string[], rowTabs?: number) {
+    const all = applyTabOrder(this.registry.allIds(), (id) => id, savedOrder(settingsStore.current.island));
+    void settingsStore.update((d) => {
+      d.island.tabOrder = mergeOrder(ids, all);
+      if (rowTabs !== undefined) d.island.rowTabs = rowTabs;
+    });
+  }
+
+  /** Dessine un onglet ouvert : la vue du module, ou la grille « Tous les onglets ». */
+  private mountTab(id: string, body: HTMLElement, strip: HTMLElement): () => void {
+    if (id !== ALL_TABS) {
+      this.tips.show(id, this.tipOf(id), this.content);
+      // Le jour où cet onglet a été ouvert (proposition de masquer un onglet oublié).
+      noteTabOpen(id);
+      return this.registry.mountView(id, "expanded", body);
+    }
+    this.tips.hide();
+    const n = settingsStore.current.island.rowTabs ?? 0;
+    return mountAllTabs(body, {
+      tabs: this.orderedTabs().map((t, i) => ({ id: t.module.manifest.id, name: t.module.manifest.name, icon: t.module.manifest.icon, kept: i < n })),
+      strip,
+      open: (id) => this.switchTab(id),
+      keep: (id, keep, at) => {
+        const next = pinTab(this.orderedTabs().map((t) => t.module.manifest.id), n, id, keep, at);
+        if (this.extraTab === id) this.extraTab = null;
+        this.saveTabs(next.ids, next.rowTabs);
+      },
+    });
   }
 
   private renderExpanded() {
-    const tabs = this.orderedTabs();
+    const tabs = this.rowTabs();
     // Accessibilité : une liste d'onglets (role tablist/tab/tabpanel). Au
     // clavier, Tab entre dans la rangée sur l'onglet actif, les flèches
     // passent d'un onglet à l'autre, Entrée ou Espace l'ouvre (voir tabKeys).
@@ -1681,7 +1737,7 @@ export class Island {
     if (tabs.length > 4) header.classList.add("icons-only");
     // Encore plus d'onglets : on les resserre ; ceux qui ne tiennent pas défilent
     // (tab-scroll.ts), et ⚙ reste toujours visible à droite (.tab-tools).
-    if (tabs.length > 8) header.classList.add("dense");
+    if (tabs.length > 7) header.classList.add("dense");
     // Et au-delà de 12 : encore plus serrés, nom de l'onglet actif raccourci.
     if (tabs.length > 12) header.classList.add("tight");
     const buttons = new Map<string, HTMLElement>();
@@ -1706,6 +1762,17 @@ export class Island {
       buttons.set(m.id, button);
       header.append(button);
     }
+    if (this.shortRow(this.orderedTabs().length)) {
+      const on = this.activeTab === ALL_TABS;
+      const more = el(
+        "button",
+        { class: `tab tab-more ${on ? "active" : ""}`, "data-id": ALL_TABS, id: `tab-${ALL_TABS}`, role: "tab", "aria-selected": String(on), "aria-controls": PANEL_ID, "aria-label": ALL_TABS_NAME, tabindex: on ? 0 : -1, title: ALL_TABS_NAME, onclick: () => this.switchTab(ALL_TABS) },
+        el("span", { class: "tab-icon", "aria-hidden": "true" }, lineNamed("circles-four")),
+        el("span", { class: "tab-label" }, ALL_TABS_NAME),
+      );
+      buttons.set(ALL_TABS, more);
+      header.append(more);
+    }
     const tools = el(
       "div",
       { class: "tab-tools" },
@@ -1726,8 +1793,12 @@ export class Island {
       },
       onDrop: (order) => {
         this.tabOrderShown = order.join(",");
-        const all = applyTabOrder(this.registry.allIds(), (id) => id, settingsStore.current.island.tabOrder ?? []);
-        void settingsStore.update((d) => (d.island.tabOrder = mergeOrder(order, all)));
+        const ids = this.orderedTabs().map((t) => t.module.manifest.id);
+        const n = settingsStore.current.island.rowTabs ?? 0;
+        const short = this.shortRow(ids.length);
+        // L'onglet de passage, glissé parmi les autres : la rangée le garde.
+        const kept = short && this.extraTab && order.includes(this.extraTab) && order.indexOf(this.extraTab) < order.length - 1;
+        this.saveTabs([...order, ...ids.filter((id) => !order.includes(id))], kept ? n + 1 : undefined);
       },
     });
     this.tabOrderShown = tabs.map((t) => t.module.manifest.id).join(",");
@@ -1759,10 +1830,7 @@ export class Island {
     this.focusTabsOnOpen = false;
 
     if (this.activeTab) {
-      this.unmountView = this.registry.mountView(this.activeTab, "expanded", body);
-      this.tips.show(this.activeTab, this.tipOf(this.activeTab), this.content);
-      // Le jour où cet onglet a été ouvert (proposition de masquer un onglet oublié).
-      noteTabOpen(this.activeTab);
+      this.unmountView = this.mountTab(this.activeTab, body, header);
     } else {
       const benched = this.registry.benchedNames();
       body.append(
@@ -1804,14 +1872,17 @@ export class Island {
   private reorderTabs() {
     const ui = this.expandedUi;
     if (!ui) return;
-    const ids = this.orderedTabs().map((t) => t.module.manifest.id);
-    if (ids.join(",") === this.tabOrderShown) return;
-    if (ids.length !== ui.tabs.size || ids.some((id) => !ui.tabs.has(id))) return this.render(true);
+    const ids = this.rowTabs().map((t) => t.module.manifest.id);
+    const more = ui.tabs.get(ALL_TABS);
+    if (ids.join(",") === this.tabOrderShown && !!more === this.shortRow(this.orderedTabs().length)) return;
+    // « Tous les onglets » est ouvert : sa grille dit aussi qui est gardé.
+    if (this.activeTab === ALL_TABS || ids.length !== ui.tabs.size - (more ? 1 : 0) || ids.some((id) => !ui.tabs.has(id))) return this.render(true);
     this.tabOrderShown = ids.join(",");
     const header = ui.pill.el.parentElement!;
     const buttons = ids.map((id) => ui.tabs.get(id)!);
     const before = new Map(buttons.map((b) => [b, b.offsetLeft]));
     for (const b of buttons) header.append(b);
+    if (more) header.append(more);
     flip(buttons, before);
     const active = this.activeTab ? ui.tabs.get(this.activeTab) : undefined;
     if (active) ui.pill.moveTo(active);
@@ -1829,6 +1900,14 @@ export class Island {
         this.activeTab = id;
         this.render(true);
       }
+      return;
+    }
+    // Rangée courte : un onglet venu d'ailleurs (la grille, le Lanceur) s'y ajoute.
+    if (!ui.tabs.has(id)) {
+      this.activeTab = id;
+      this.render(true);
+      const view = this.content.querySelector(".view");
+      if (view) tabIn(view as HTMLElement, 1);
       return;
     }
     const ids = [...ui.tabs.keys()];
@@ -1855,9 +1934,7 @@ export class Island {
     ui.body = body;
     this.activeTab = id;
     this.renderedKey = ["expanded", id, "", ""].join("|");
-    this.unmountView = this.registry.mountView(id, "expanded", body);
-    this.tips.show(id, this.tipOf(id), this.content);
-    noteTabOpen(id);
+    this.unmountView = this.mountTab(id, body, ui.pill.el.parentElement!);
 
     if (reducedMotion()) {
       old.remove();
@@ -1977,7 +2054,7 @@ export class Island {
         // Combien attendent derrière (design Studio : l'icône s'empile, voir island.css).
         "data-more": String(Math.min(this.notifications.waiting(), 3)),
       },
-      el("span", { class: "notif-icon" }, icon(n.icon ?? "•")),
+      el("span", { class: "notif-icon" }, lineIcon(n.icon ?? "•")),
       el("div", { class: "notif-text" }, el("div", { class: "notif-title" }, n.title), body),
       actions,
     );

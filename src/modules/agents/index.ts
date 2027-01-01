@@ -32,7 +32,7 @@ import { el } from "../../island/dom";
 import { pacedInterval } from "../../core/perf";
 import { diffPanel, liveOn, liveRow } from "./live-view";
 import type { LiveFile } from "./live-logic";
-import { agentIcon, icon } from "../../island/icon";
+import { agentIcon, lineIcon } from "../../island/icon";
 import { githubLogin, mountGithub } from "./github-view";
 import { changesLine, namesLine, since, type ChangeSummary } from "./texts";
 import { usageOn, usageSection, watchBudget } from "./usage-view";
@@ -704,7 +704,7 @@ export const agents: IslandModule = {
                     choose(id);
                   }),
                 },
-                el("span", { class: "agents-pill-logo", "aria-hidden": "true" }, icon(agentIcon(id))),
+                el("span", { class: "agents-pill-logo", "aria-hidden": "true" }, lineIcon(agentIcon(id))),
                 el("span", { class: "agents-pill-name", "data-no-i18n": true }, nameOf(id)),
               ),
             ),
@@ -775,7 +775,7 @@ export const agents: IslandModule = {
           el(
             "div",
             { class: "agents-card-head" },
-            el("span", { class: "agents-setup-logo", "aria-hidden": "true" }, icon(agentIcon(id))),
+            el("span", { class: "agents-setup-logo", "aria-hidden": "true" }, lineIcon(agentIcon(id))),
             el("b", { "data-no-i18n": true }, nameOf(id)),
             el("small", { class: "muted" }, summary),
             el("span", { class: "agents-session-sep" }),
@@ -792,7 +792,7 @@ export const agents: IslandModule = {
                   el(
                     "li",
                     { class: `agents-item ${e.kind}` },
-                    el("span", { class: "launch-icon" }, icon(ICON[e.kind] ?? "🤖")),
+                    el("span", { class: "launch-icon" }, lineIcon(ICON[e.kind] ?? "🤖")),
                     el(
                       "span",
                       { class: "launch-text" },

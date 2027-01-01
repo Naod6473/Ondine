@@ -541,7 +541,10 @@ class LiquidLayer {
     const visible = st !== "hidden" && st !== "peek" && !document.hidden && this.w > 4 && this.h > 4;
     const top = this.stack.top();
     if (top) this.shown = top;
-    const want = liquidEnabled() && (!!top || this.ambiences.size > 0);
+    // Île ouverte : on lit. Le décor (vagues de la musique, pluie, nuit…) reste
+    // pour la mini-île ; l'eau qui dit quelque chose (minuteur, fichier, batterie, voix) reste.
+    const decor = top ? top.id === "liquid-music" : true;
+    const want = liquidEnabled() && (!!top || this.ambiences.size > 0) && !(decor && st === "expanded");
     const dt = this.last ? Math.min(0.05, (t - this.last) / 1000) : 1 / 60;
     this.last = t;
     if (!visible || !ctx) {

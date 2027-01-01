@@ -11,14 +11,14 @@
 }
 .net-speed-bar {
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   background: var(--line);
   overflow: hidden;
 }
 .net-speed-bar i {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   background: linear-gradient(90deg, #5cc8ff, #1f86e0);
   transition: width 260ms var(--ease-out);
 }
@@ -46,11 +46,11 @@
   margin: -2px 0 2px 26px;
   padding: 3px 8px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   background: transparent;
   color: var(--muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-small);
   text-align: left;
   cursor: pointer;
   transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
@@ -82,7 +82,7 @@
 .team-code-qr {
   width: 132px;
   height: 132px;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   background: #fff;
   image-rendering: pixelated;
 }
@@ -99,7 +99,7 @@
 }
 .team-qr-video {
   width: min(260px, 100%);
-  border-radius: 10px;
+  border-radius: var(--r-btn);
   background: #000;
 }
 

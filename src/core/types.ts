@@ -41,6 +41,8 @@ export interface Settings {
     notificationSecs: number;
     /** L'ordre des onglets (ids de modules) ; vide = l'ordre d'origine. */
     tabOrder: string[];
+    /** La rangée courte : combien d'onglets restent visibles, les autres dans « Tous les onglets » ; 0 = tous visibles. */
+    rowTabs: number;
     /** Le bord de l'écran où vit l'île. */
     edge: "top" | "bottom" | "left" | "right";
     /** Sa place le long du bord : coin de début, centre (à `offset`), coin de fin. */
@@ -187,6 +189,7 @@ export function defaultSettings(): Settings {
       collapseSecs: 1.5,
       notificationSecs: 6,
       tabOrder: [],
+      rowTabs: 7,
       edge: "top",
       align: "center",
       offset: 0.5,

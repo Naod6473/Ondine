@@ -24,7 +24,7 @@ import { currentLang } from "../../core/i18n";
 import { errorText } from "../../core/log";
 import type { IslandModule, ModuleApi, ModuleManifest } from "../../core/module-types";
 import { el } from "../../island/dom";
-import { icon } from "../../island/icon";
+import { lineIcon } from "../../island/icon";
 import { reducedMotion } from "../../island/tab-pill";
 import { pacedInterval, setText } from "../../core/perf";
 import { closeSelfView, mountSelfView } from "./selfview";
@@ -444,7 +444,7 @@ export const agenda: IslandModule = {
             el(
               "div",
               { class: "agenda-empty" },
-              el("div", { class: "agenda-empty-icon" }, icon("📅")),
+              el("div", { class: "agenda-empty-icon" }, lineIcon("📅")),
               el("b", {}, "Aucun agenda pour l'instant"),
               el(
                 "p",

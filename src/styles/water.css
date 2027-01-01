@@ -22,8 +22,8 @@
   flex-direction: column;
 }
 .water-total {
-  font-size: 30px;
-  font-weight: 700;
+  font-size: var(--t-number);
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
   font-variant-numeric: tabular-nums;
@@ -31,21 +31,21 @@
 }
 .water-goal {
   margin-top: 2px;
-  font-size: 13px;
+  font-size: var(--t-text);
   color: var(--muted);
 }
 .water-bar {
   position: relative;
   height: 6px;
   margin-top: 14px;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   overflow: hidden;
   background: color-mix(in srgb, var(--island-fg) 16%, transparent);
 }
 .water-fill {
   position: absolute;
   inset: 0;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   background: linear-gradient(90deg, var(--water-a), var(--water-b));
   /* Découpée, pas élargie : pas de mise en page à chaque image. */
   clip-path: inset(0 calc(100% - var(--water-p, 0%)) 0 0 round 3px);
@@ -64,11 +64,11 @@
   height: 28px;
   padding: 0 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: #2b8cff;
   color: #fff;
   font: inherit;
-  font-size: 12.5px;
+  font-size: var(--t-small);
   font-weight: 600;
   cursor: pointer;
   touch-action: none;
@@ -96,11 +96,11 @@
   height: 28px;
   padding: 0 8px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: none;
   color: var(--muted);
   font: inherit;
-  font-size: 12px;
+  font-size: var(--t-small);
   cursor: pointer;
 }
 .water-undo:hover {
@@ -127,14 +127,14 @@
   justify-content: flex-end;
   align-items: center;
   gap: 5px;
-  font-size: 10px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .water-day i {
   display: block;
   width: 8px;
   height: 60px;
-  border-radius: 4px;
+  border-radius: var(--r-detail);
   background: linear-gradient(var(--water-a), var(--water-b));
   /* La colonne garde sa place, on n'en montre que le bas (découpe). */
   clip-path: inset(calc((1 - var(--h, 0)) * 60px) 0 0 0 round 4px);

@@ -294,7 +294,10 @@ function pack(): IconPack {
   return settingsStore.current.island.iconPack === "line" ? "line" : "color";
 }
 
-/** Le nœud à mettre dans un `<span class="…-icon">`. */
+/**
+ * L'icône d'un onglet ou d'une page : en couleur ou au trait, selon le réglage.
+ * Dans le contenu de l'île, c'est lineIcon (et glyph) : toujours au trait.
+ */
 export function icon(name: string): Node {
   shownPack ??= pack();
   const node = draw(name, shownPack);
@@ -330,13 +333,18 @@ function draw(name: string, p: IconPack): Node {
 }
 
 /**
- * Toujours l'icône au trait, quel que soit le pack (les pilules du dépôt,
- * drop-panel.ts : même style que les pilules de formats, couleur du texte).
- * Sans icône au trait, l'icône habituelle.
+ * Toujours l'icône au trait, quel que soit le pack : tout le contenu de l'île
+ * (cartes, listes, pilules), à la couleur du texte. Sans icône au trait,
+ * l'icône habituelle.
  */
 export function lineIcon(name: string): Node {
   const url = LINE[name] ?? glyphLine(name);
   return url ? lineSpan(url) : icon(name);
+}
+
+/** Une icône au trait par le nom de son fichier (icons-line/), pour un bouton sans emoji. */
+export function lineNamed(name: string): HTMLElement {
+  return lineSpan(lineByName(name) ?? "");
 }
 
 function lineSpan(url: string): HTMLElement {
@@ -362,19 +370,12 @@ const TRAIL_RX = new RegExp(`(?:${GLYPH_RX.source}\\s*)+$`, "u");
 const ONE_RX = new RegExp(GLYPH_RX.source, "gu");
 
 /**
- * Un pictogramme seul (« 🗑️ ») : en « color » l'emoji tel quel (du texte),
- * en « line » son icône au trait. Garde l'emoji dans data-glyph pour le
- * redessiner quand le pack change.
+ * Un pictogramme seul (« 🗑️ ») : son icône au trait, dans les deux packs (les
+ * emojis de Windows n'ont ni le dessin ni les couleurs des icônes d'Ondine).
+ * L'emoji tel quel s'il n'en a pas.
  */
 export function glyph(emoji: string): HTMLElement {
-  shownPack ??= pack();
-  const node = drawGlyph(emoji, shownPack);
-  node.dataset.glyph = emoji;
-  return node;
-}
-
-function drawGlyph(emoji: string, p: IconPack): HTMLElement {
-  const url = p === "line" ? glyphLine(emoji) : undefined;
+  const url = glyphLine(emoji);
   if (url) return lineSpan(url);
   const span = document.createElement("span");
   span.textContent = emoji;
@@ -427,12 +428,6 @@ settingsStore.onChange(() => {
     const name = old.dataset.icon!;
     const fresh = draw(name, p);
     if (fresh instanceof HTMLElement) fresh.dataset.icon = name;
-    old.replaceWith(fresh);
-  });
-  document.querySelectorAll<HTMLElement>("[data-glyph]").forEach((old) => {
-    const emoji = old.dataset.glyph!;
-    const fresh = drawGlyph(emoji, p);
-    fresh.dataset.glyph = emoji;
     old.replaceWith(fresh);
   });
 });

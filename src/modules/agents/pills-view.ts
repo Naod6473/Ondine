@@ -10,7 +10,7 @@
 // transitions sont courtes et coupées avec « Réduire les animations ».
 
 import { el } from "../../island/dom";
-import { agentIcon, icon } from "../../island/icon";
+import { agentIcon, lineIcon } from "../../island/icon";
 import type { Badge, Plug } from "./pills-logic";
 
 const BADGE_MARK: Record<Badge, string> = { waiting: "!", done: "✓", error: "✕" };
@@ -43,7 +43,7 @@ export function agentPill(o: AgentPillOptions): HTMLButtonElement {
       title,
       onclick: o.onClick,
     },
-    el("span", { class: "agents-pill-logo", "aria-hidden": "true" }, icon(agentIcon(o.id))),
+    el("span", { class: "agents-pill-logo", "aria-hidden": "true" }, lineIcon(agentIcon(o.id))),
     el("span", { class: "agents-pill-name", "data-no-i18n": true }, o.name),
     o.active > 1 ? el("span", { class: "agents-pill-count", "aria-hidden": "true" }, String(o.active)) : null,
     o.badge ? el("span", { class: `agents-pill-badge ${o.badge}`, "aria-hidden": "true" }, el("i", { "data-no-i18n": true }, BADGE_MARK[o.badge])) : null,
@@ -72,7 +72,7 @@ export function statPill(o: StatPillOptions): HTMLButtonElement {
   return el(
     "button",
     { class: `agents-stat${o.tone ? ` ${o.tone}` : ""}`, "data-stat": o.key, "aria-pressed": String(o.pressed), title: o.title, onclick: o.onClick },
-    o.iconName ? el("span", { class: "agents-stat-icon", "aria-hidden": "true" }, icon(o.iconName)) : null,
+    o.iconName ? el("span", { class: "agents-stat-icon", "aria-hidden": "true" }, lineIcon(o.iconName)) : null,
     o.label ? el("span", {}, o.label) : null,
   );
 }

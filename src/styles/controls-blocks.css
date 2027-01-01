@@ -20,7 +20,7 @@
   padding: 0 2px;
 }
 .ctl-card-title {
-  font-size: 11px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .ctl-tiles {
@@ -46,11 +46,11 @@
   gap: 1px;
   padding: 2px 6px 2px 9px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.08);
   color: var(--island-fg);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--t-note);
   cursor: pointer;
   transition:
     background 200ms ease,
@@ -81,7 +81,7 @@
 /* Sous un pilier, le nom ouvre sa page (Son, Écrans). */
 .ctl-caption-btn {
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--r-full);
   color: var(--island-fg);
   transition: background 200ms ease;
 }
@@ -122,7 +122,7 @@
   min-width: 0;
   padding: 6px;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.06);
   color: var(--island-fg);
   font: inherit;
@@ -152,7 +152,7 @@
   width: 24px;
   height: 24px;
   margin-bottom: 1px;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   background: rgba(255, 255, 255, 0.12);
 }
 .ctl-block-icon svg {
@@ -165,7 +165,7 @@
   width: 34px;
   height: 34px;
   margin: 0;
-  border-radius: 11px;
+  border-radius: var(--r-card);
 }
 .ctl-block .ctl-block-icon svg {
   width: 19px;
@@ -197,11 +197,11 @@
   max-width: 100%;
   padding: 5px 11px;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.07);
   color: var(--island-fg);
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--t-note);
   cursor: pointer;
   transition:
     background 200ms ease,
@@ -228,7 +228,7 @@
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .ctl-chip.ctl-low {
-  border-color: color-mix(in srgb, #ff5a4e 55%, transparent);
+  border-color: color-mix(in srgb, #ff6b5e 55%, transparent);
   color: #ffb4a8;
 }
 
@@ -268,7 +268,7 @@
 }
 .ctl-section {
   margin: 6px 0 0 2px;
-  font-size: 11px;
+  font-size: var(--t-note);
   color: var(--muted);
 }
 .ctl-section:first-child {
@@ -299,12 +299,12 @@
 .ctl-new {
   margin-left: 6px;
   padding: 1px 6px;
-  border-radius: 999px;
-  background: #ffd166;
+  border-radius: var(--r-full);
+  background: #ffb454;
   color: #1a1400;
-  font-size: 9.5px;
+  font-size: var(--t-note);
   font-style: normal;
-  font-weight: 700;
+  font-weight: 600;
   vertical-align: 1px;
 }
 
@@ -321,11 +321,11 @@
   gap: 6px;
   padding: 8px 4px;
   border: 1px solid transparent;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.06);
   color: var(--island-fg);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--t-note);
   cursor: pointer;
   transition:
     background 200ms ease,
@@ -353,7 +353,7 @@
   height: 14px;
   box-sizing: border-box;
   border: 1.6px solid currentColor;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
 }
 .ctl-mini-screen.fill {
   background: currentColor;
@@ -363,11 +363,11 @@
   border-style: dashed;
 }
 .ctl-mini-screen.join-l {
-  border-radius: 3px 0 0 3px;
+  border-radius: var(--r-detail) 0 0 var(--r-detail);
 }
 .ctl-mini-screen.join-r {
   margin-left: -3px;
-  border-radius: 0 3px 3px 0;
+  border-radius: 0 var(--r-detail) var(--r-detail) 0;
 }
 .ctl-monitors {
   display: flex;
@@ -383,11 +383,11 @@
   max-width: 120px;
   padding: 4px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--r-card);
   background: none;
   color: var(--island-fg);
   font: inherit;
-  font-size: 11px;
+  font-size: var(--t-note);
   cursor: pointer;
 }
 .ctl-monitor:hover:not(:disabled) {
@@ -398,9 +398,9 @@
   place-items: center;
   box-sizing: border-box;
   border: 2px solid rgba(255, 255, 255, 0.35);
-  border-radius: 6px;
-  font-weight: 700;
-  font-size: 13px;
+  border-radius: var(--r-btn);
+  font-weight: 600;
+  font-size: var(--t-text);
   transition:
     border-color 200ms ease,
     background 200ms ease;
@@ -427,7 +427,7 @@
   align-items: center;
   gap: 6px;
   margin-left: auto;
-  border-radius: 999px;
+  border-radius: var(--r-full);
 }
 .ctl-screen-off svg {
   width: 15px;
@@ -448,18 +448,18 @@
   align-items: start;
   gap: 6px 10px;
   padding: 10px;
-  border-radius: 16px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.06);
 }
 .ctl-tool-text {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  font-size: 11px;
+  font-size: var(--t-note);
   line-height: 1.35;
 }
 .ctl-tool-text b {
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .ctl-tool > :last-child {
   grid-column: 2;
@@ -490,7 +490,7 @@
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .ctl-power-grid .ctl-power {
   width: 58px;
@@ -518,11 +518,11 @@
   width: 130px;
   padding: 4px 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 999px;
+  border-radius: var(--r-full);
   background: rgba(255, 255, 255, 0.06);
   color: var(--island-fg);
   font: inherit;
-  font-size: 11.5px;
+  font-size: var(--t-note);
   outline: none;
 }
 .ctl-cheat-filter:focus-visible {
@@ -548,9 +548,9 @@
   gap: 8px;
   min-height: 28px;
   padding: 3px 6px 3px 10px;
-  border-radius: 9px;
+  border-radius: var(--r-btn);
   background: rgba(255, 255, 255, 0.05);
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .ctl-keys {
   flex: none;
@@ -566,11 +566,11 @@
   box-sizing: border-box;
   display: inline-grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--r-btn);
   background: rgba(255, 255, 255, 0.13);
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.3);
   font: inherit;
-  font-size: 10.5px;
+  font-size: var(--t-note);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -615,8 +615,8 @@
   top: 40px;
   width: 34px;
   height: 22px;
-  border-radius: 7px;
-  background: #ffd166;
+  border-radius: var(--r-btn);
+  background: #ffb454;
   animation: ctl-wipe 0.6s ease-in-out infinite alternate;
 }
 @keyframes ctl-wipe {
@@ -633,13 +633,13 @@
   }
 }
 .ctl-clean-count {
-  font-size: 34px;
+  font-size: var(--t-number);
   font-variant-numeric: tabular-nums;
 }
 .ctl-clean-bar {
   width: 240px;
   height: 6px;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }

@@ -26,7 +26,7 @@ import type { IslandModule, ModuleApi, ModuleManifest } from "../../core/module-
 import { settingsStore } from "../../core/settings-store";
 import { magicWord } from "../../eggs/words";
 import { el } from "../../island/dom";
-import { agentIcon, icon, setLabel } from "../../island/icon";
+import { agentIcon, lineIcon, setLabel } from "../../island/icon";
 import { ALL_MODULES } from "..";
 import { currentLang } from "../../core/i18n";
 import { type CalcKind, calculate, newGuid } from "./calc";
@@ -420,7 +420,7 @@ export const launcher: IslandModule = {
               onclick: api.handler(() => run(r)),
               onmousemove: () => selected !== i && select(i),
             },
-            el("span", { class: "launch-icon" }, icon(r.icon)),
+            el("span", { class: "launch-icon" }, lineIcon(r.icon)),
             el("span", { class: "launch-text" }, el("b", {}, r.name), r.detail ? el("small", { class: "muted" }, r.detail) : null),
             el("span", { class: "launch-tag" }, r.tag),
           ),
@@ -446,7 +446,7 @@ export const launcher: IslandModule = {
         const rows: HTMLElement[] = flat.map((r, i) => item(r, i));
         for (const g of groups) {
           const section = SECTIONS[g.source];
-          rows.push(el("li", { class: "launch-section muted" }, icon(section.icon), " ", el("span", {}, section.label)));
+          rows.push(el("li", { class: "launch-section muted" }, lineIcon(section.icon), " ", el("span", {}, section.label)));
           for (const row of rowsOf(api, g)) {
             const r: Result = { ...row, score: 0 };
             rows.push(item(r, current.length));

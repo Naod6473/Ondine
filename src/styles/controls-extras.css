@@ -33,7 +33,7 @@
   gap: 6px;
   min-width: 0;
   padding: 4px 6px;
-  border-radius: 16px;
+  border-radius: var(--r-card);
 }
 .ctl-power svg,
 .ctl-back svg,
@@ -131,7 +131,7 @@
 }
 .ctl-page-title {
   margin-right: auto;
-  font-size: 13px;
+  font-size: var(--t-text);
 }
 .ctl-page-list {
   flex: 1;
@@ -145,7 +145,7 @@
 .ctl-page-note,
 .ctl-page-empty {
   margin: 0;
-  font-size: 11.5px;
+  font-size: var(--t-note);
 }
 .ctl-page-empty {
   padding: 10px 4px;
@@ -164,7 +164,7 @@
   flex-direction: column;
   gap: 2px;
   padding: 6px 10px 6px 8px;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.06);
 }
 .ctl-app.idle {
@@ -175,7 +175,7 @@
   align-items: baseline;
   gap: 8px;
   padding-left: 32px;
-  font-size: 12px;
+  font-size: var(--t-small);
 }
 .ctl-app-name {
   flex: 1;
@@ -208,7 +208,7 @@
   cursor: pointer;
 }
 .ctl-app.muted .ctl-app-mute {
-  background: color-mix(in srgb, #ff5a4e 30%, transparent);
+  background: color-mix(in srgb, #ff6b5e 30%, transparent);
 }
 .ctl-app-track {
   position: relative;
@@ -232,7 +232,7 @@
   right: 2px;
   bottom: -3px;
   height: 2px;
-  border-radius: 1px;
+  border-radius: var(--r-detail);
   overflow: hidden;
   pointer-events: none;
 }
@@ -240,7 +240,7 @@
   display: block;
   height: 100%;
   width: 100%;
-  background: #4cd964;
+  background: #5ee08a;
   transform-origin: left;
   transform: scaleX(var(--m, 0));
   transition: transform 140ms linear;
@@ -252,7 +252,7 @@
   align-items: center;
   gap: 10px;
   padding: 6px 6px 6px 10px;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(255, 255, 255, 0.06);
 }
 .ctl-net.on {
@@ -275,10 +275,10 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  font-size: 12.5px;
+  font-size: var(--t-small);
 }
 .ctl-net-text small {
-  font-size: 11px;
+  font-size: var(--t-note);
 }
 .ctl-net-name {
   overflow: hidden;
@@ -292,7 +292,7 @@
 }
 .ctl-net .btn {
   flex: none;
-  border-radius: 999px;
+  border-radius: var(--r-full);
 }
 
 @media (prefers-reduced-motion: reduce) {

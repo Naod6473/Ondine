@@ -4,6 +4,8 @@
    au-dessus. Sur un côté : la pilule debout contre le bord, le message à côté.
    Pas d'animation au repos ; mouvements réduits (ou Calme) : rien ne pulse. */
 
+@import "./design-tokens.css";
+
 :root {
   color-scheme: dark;
   --pill-glass: rgba(8, 11, 17, 0.82);
@@ -12,7 +14,7 @@
   --pill-soft: #d6dde8;
   --pill-accent: #5fd4e6;
   --pill-coral: #ff8a6b;
-  --pill-red: #ff4d5e;
+  --pill-red: #ff6b5e;
 }
 
 html,
@@ -61,7 +63,7 @@ body {
   gap: 6px;
   height: 44px;
   padding: 0 8px;
-  border-radius: 22px;
+  border-radius: var(--r-panel);
   background: var(--pill-glass);
   border: 1px solid var(--pill-line);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -81,7 +83,7 @@ body {
   height: 10px;
   width: 56px;
   padding: 0;
-  border-radius: 6px;
+  border-radius: var(--r-btn);
   opacity: 0.75;
 }
 .pill-stage[data-edge="left"] .pill[data-mode="rest"],
@@ -188,7 +190,7 @@ body {
 .pill-dot {
   width: 5px;
   height: 24px;
-  border-radius: 3px;
+  border-radius: var(--r-detail);
   background: var(--pill-accent);
   transform: scaleY(0.22);
   transform-origin: center;
@@ -201,7 +203,7 @@ body {
 }
 
 .pill-thinking {
-  font-size: 13px;
+  font-size: var(--t-text);
   color: var(--pill-soft);
   padding-right: 6px;
 }
@@ -230,18 +232,18 @@ body {
   }
 }
 .pill-clock {
-  font-size: 14px;
+  font-size: var(--t-title);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .pill-stop {
   height: 30px;
   padding: 0 12px;
-  border-radius: 15px;
+  border-radius: var(--r-card);
   border: 0;
   background: rgba(255, 138, 107, 0.2);
   color: #ffc0ae;
-  font: 600 13px/1 inherit;
+  font: 600 var(--t-text)/1 inherit;
   font-family: inherit;
   cursor: pointer;
 }
@@ -255,14 +257,14 @@ body {
 .pill-stage[data-edge="left"] .pill-stop,
 .pill-stage[data-edge="right"] .pill-stop {
   padding: 0 6px;
-  font-size: 11px;
+  font-size: var(--t-note);
 }
 
 /* ── Le message ──────────────────────────────────────────────────────────── */
 
 .pill-msg {
   max-width: 260px;
-  border-radius: 14px;
+  border-radius: var(--r-card);
   background: rgba(8, 11, 17, 0.92);
   border: 1px solid var(--pill-line);
   padding: 10px 12px;
@@ -270,7 +272,7 @@ body {
   flex-direction: column;
   gap: 8px;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-  font-size: 12.5px;
+  font-size: var(--t-small);
   line-height: 1.4;
   animation: pill-in 0.18s ease-out;
 }
@@ -291,11 +293,11 @@ body {
 .pill-msg-btn {
   height: 26px;
   padding: 0 10px;
-  border-radius: 8px;
+  border-radius: var(--r-btn);
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: none;
   color: #cfd6e2;
-  font-size: 12px;
+  font-size: var(--t-small);
   font-family: inherit;
   cursor: pointer;
 }

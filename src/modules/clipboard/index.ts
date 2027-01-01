@@ -332,7 +332,7 @@ export const clipboard: IslandModule = {
                     title: item.pinned ? "Désépingler" : "Épingler (gardé même après redémarrage)",
                     onclick: api.handler(() => attempt(api, "Épingler", () => api.invoke("pin", { id: item.id, pinned: !item.pinned }))),
                   },
-                  item.pinned ? "📍" : "📌",
+                  "📌",
                 ),
                 el("button", { class: "icon-btn", title: "Copier", onclick: api.handler(() => copy(api, { id: item.id })) }, "📋"),
                 el("button", { class: "icon-btn clip-qr", title: "QR code (pour l'ouvrir sur un téléphone)", onclick: api.handler(() => openQr(item)) }, "▦"),

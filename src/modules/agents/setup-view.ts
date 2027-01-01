@@ -13,7 +13,7 @@
 import { errorText } from "../../core/log";
 import type { ModuleApi } from "../../core/module-types";
 import { el } from "../../island/dom";
-import { agentIcon, icon } from "../../island/icon";
+import { agentIcon, lineIcon } from "../../island/icon";
 import { hookKeyOf, type HookInfo, type Plug } from "./pills-logic";
 import { HOOK_TOOLS } from "./tools";
 
@@ -145,7 +145,7 @@ export function setupCard(ctx: SetupContext, o: SetupOptions): HTMLElement {
   const head = el(
     "div",
     { class: "agents-setup-head" },
-    el("span", { class: "agents-setup-logo", "aria-hidden": "true" }, icon(agentIcon(o.id))),
+    el("span", { class: "agents-setup-logo", "aria-hidden": "true" }, lineIcon(agentIcon(o.id))),
     el("b", { "data-no-i18n": true }, o.name),
     el("small", { class: "muted" }, PHRASE[o.plug]),
   );
