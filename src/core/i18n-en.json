@@ -3989,9 +3989,57 @@
 "Fermer l'île": "Close the island",
 "Ctrl droit (maintenu)": "Right Ctrl (held)",
 "Ctrl gauche (maintenu)": "Left Ctrl (held)",
-"Luminosité des écrans": "Screen brightness"
+"Luminosité des écrans": "Screen brightness",
+"1 événement lu": "1 event read",
+"aujourd'hui": "today",
+"Chercher…": "Search…",
+"mettre à la corbeille": "move to Recycle Bin",
+"poser sur l'étagère": "put on the shelf",
+"montrer dans l'explorateur": "show in Explorer",
+"ouvrir un terminal": "open a terminal",
+"coller sans mise en forme": "paste without formatting"
 },
 "patterns": [
+["^En semaine à (\\d\\d?:\\d\\d)$", "On weekdays at $1"],
+["^En semaine à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "On weekdays at $1, the files in $2"],
+["^Tous les jours à (\\d\\d?:\\d\\d)$", "Every day at $1"],
+["^Tous les jours à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Every day at $1, the files in $2"],
+["^Le week-end à (\\d\\d?:\\d\\d)$", "On weekends at $1"],
+["^Le week-end à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "On weekends at $1, the files in $2"],
+["^Lun\\. à (\\d\\d?:\\d\\d)$", "Mon. at $1"],
+["^Lun\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Mon. at $1, the files in $2"],
+["^Mar\\. à (\\d\\d?:\\d\\d)$", "Tue. at $1"],
+["^Mar\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Tue. at $1, the files in $2"],
+["^Mer\\. à (\\d\\d?:\\d\\d)$", "Wed. at $1"],
+["^Mer\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Wed. at $1, the files in $2"],
+["^Jeu\\. à (\\d\\d?:\\d\\d)$", "Thu. at $1"],
+["^Jeu\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Thu. at $1, the files in $2"],
+["^Ven\\. à (\\d\\d?:\\d\\d)$", "Fri. at $1"],
+["^Ven\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Fri. at $1, the files in $2"],
+["^Sam\\. à (\\d\\d?:\\d\\d)$", "Sat. at $1"],
+["^Sam\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Sat. at $1, the files in $2"],
+["^Dim\\. à (\\d\\d?:\\d\\d)$", "Sun. at $1"],
+["^Dim\\. à (\\d\\d?:\\d\\d), les fichiers de (.+)$", "Sun. at $1, the files in $2"],
+["^\\(plus vieux que (\\d+) j\\)$", "(older than $1 d)"],
+["^\\(de (\\d\\d:\\d\\d) à (\\d\\d:\\d\\d)\\)$", "(from $1 to $2)"],
+["^demain à (.+)$", "tomorrow at $1"],
+["^📅 Dans (\\d+) min · (.+)$", "📅 In $1 min · $2"],
+["^📅 Dans (\\d+) h (\\d+) · (.+)$", "📅 In $1 h $2 · $3"],
+["^📅 Dans (\\d+) h · (.+)$", "📅 In $1 h · $2"],
+["^📅 En cours · (.+)$", "📅 Now · $1"],
+["^📅 Aujourd'hui · (.+)$", "📅 Today · $1"],
+["^📅 Demain à (.+?) · (.+)$", "📅 Tomorrow at $1 · $2"],
+["^📅 Demain · (.+)$", "📅 Tomorrow · $1"],
+["^(.+?) % · en charge$", "$1% · charging"],
+["^(.+?) % · branché$", "$1% · plugged in"],
+["^([\\d.,]+) / ([\\d.,]+) Go$", "$1 / $2 GB"],
+["^Quand un fichier arrive dans (.+) \\(et ses sous-dossiers\\)$", "When a file arrives in $1 (and its subfolders)"],
+["^(\\d+) calendriers$", "$1 calendars"],
+["^(\\d+) événements lus$", "$1 events read"],
+["^(\\d+) événements lus \\(le plus récent : (.+)\\)$", "$1 events read (latest: $2)"],
+["^1 événement lu \\(le plus récent : (.+)\\)$", "1 event read (latest: $1)"],
+["^Demain à (.+)$", "Tomorrow at $1"],
+["^((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day, .+) à (\\d{1,2}:\\d{2})$", "$1 at $2"],
 ["^Il est (\\d\\d:\\d\\d)$", "It's $1"],
 ["^Prévu à (.+)$", "Due at $1"],
 ["^(\\d+) rappels manqués$", "$1 missed reminders"],
@@ -4171,7 +4219,7 @@
 ],
 [
 "^Processeur\\ :\\ (.+?)\\ \\((.+?)\\ cœurs\\ logiques\\),\\ (.+?)\\ %\\ utilisé$",
-"Processor: $1 ($1 logical cores), $1 % used"
+"Processor: $1 ($2 logical cores), $3% used"
 ],
 [
 "^le\\ serveur\\ a\\ répondu\\ (.+?),\\ nouvel\\ essai\\ dans\\ 15\\ minutes$",
@@ -4223,7 +4271,7 @@
 ],
 [
 "^Disque\\ (.+?)\\ :\\ (.+?)\\ Go\\ libres\\ sur\\ (.+?)\\ Go$",
-"Disk $1: $1 GB free of $1 GB"
+"Disk $1: $2 GB free of $3 GB"
 ],
 [
 "^le\\ raccourci\\ micro\\ (.+?)\\ est\\ refusé\\ :\\ (.+?)$",
@@ -4267,7 +4315,7 @@
 ],
 [
 "^Mémoire\\ :\\ (.+?)\\ Go\\ utilisés\\ sur\\ (.+?)\\ Go$",
-"Memory: $1 GB used of $1 GB"
+"Memory: $1 GB used of $2 GB"
 ],
 [
 "^Windows\\ ne\\ liste\\ pas\\ les\\ radios\\ \\((.+?)\\)$",
@@ -4347,7 +4395,7 @@
 ],
 [
 "^Réseau\\ (.+?)\\ :\\ (.+?)\\ \\(MAC\\ (.+?)\\)$",
-"Network $1: $1 (MAC $1)"
+"Network $1: $2 (MAC $3)"
 ],
 [
 "^(.+?)\\ n'est\\ plus\\ dans\\ la\\ Corbeille$",
@@ -4419,7 +4467,7 @@
 ],
 [
 "^Système\\ :\\ (.+?)\\ \\(build\\ (.+?)\\)$",
-"System: $1 (build $1)"
+"System: $1 (build $2)"
 ],
 [
 "^(.+?)\\ \\(glisser\\ pour\\ déplacer\\)$",

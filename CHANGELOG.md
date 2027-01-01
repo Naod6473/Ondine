@@ -23,6 +23,10 @@
   chaque image) · 120, 144 or 240 Hz screens: in Balanced mode, Ondine is no
   longer drawn two to four times more often than needed (High performance
   keeps every frame)
+- En anglais : la batterie, la mémoire, l'Agenda et le résumé des règles ne
+  restent plus en français ; « Redémarrage en attente » passe à la ligne au
+  lieu d'être coupé · In English: battery, memory, Calendar and rule summaries
+  no longer stay in French; "Restart pending" wraps instead of being cut off
 
 ## 1.2.5 · 28/10/2026
 
